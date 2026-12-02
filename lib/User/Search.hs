@@ -8,21 +8,21 @@ import User.Terminal
 -- Password
 
 findPassword :: X ()
-findPassword = safeSpawn "passmenu -t -p"
+findPassword = safeSpawn "pass-pick -t"
 
 findUserName :: X ()
-findUserName = safeSpawn "passmenu -t -u"
+findUserName = safeSpawn "pass-pick -t -u"
 
 -- Documentation
 
-dmenuMan :: X ()
-dmenuMan = safeSpawn "dmenu-man"
+findManPage :: X ()
+findManPage = safeSpawn "man-open"
 
-searchChtSh :: X ()
-searchChtSh = launchFloatingTUI "cht-prompt" "120x30"
+findCommand :: X ()
+findCommand = launchHeldTUI "navi" "120x30"
 
 searchTldr :: X ()
-searchTldr = safeSpawn "dmenu-tldr"
+searchTldr = safeSpawn "tldr-open"
 
 -- Notes
 
@@ -36,7 +36,7 @@ createNote = launchFloatingTUI "sh -c 'cd ~/data/base/slipbox && slip -n'" "100x
 -- Emojis
 
 fzfEmojis :: X ()
-fzfEmojis = launchFloatingTUI "fzf-emoji" "100x30"
+fzfEmojis = launchFloatingTUI "emoji-pick" "100x30"
 
 dmenuEmojis :: X ()
-dmenuEmojis = spawn "FINDER='dmenu -l 10 -bw 1' emojis"
+dmenuEmojis = safeSpawn "emoji-pick"

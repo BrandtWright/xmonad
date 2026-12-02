@@ -67,11 +67,6 @@ currentLayout =
 myScratchpads :: [NamedScratchpad]
 myScratchpads =
     [ NS
-        "matrix"
-        "st -e unimatrix -s 96"
-        (title =? "What is the Matrix?")
-        defaultFloating
-    , NS
         "htop"
         "st -e htop"
         (title =? "htop")
@@ -79,9 +74,9 @@ myScratchpads =
             W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)
         )
     , NS
-        "gotop"
-        "st -e gotop"
-        (title =? "gotop")
+        "btop"
+        "st -n btop -e btop"
+        (appName =? "btop")
         ( customFloating $
             W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)
         )
@@ -93,12 +88,6 @@ myScratchpads =
             W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)
         )
     ]
-
--- Spawn a given application on a given workspace
-spawnToWorkspace :: String -> String -> X ()
-spawnToWorkspace program workspace = do
-    spawn program
-    windows $ W.greedyView workspace
 
 -- Workspace Actions
 
@@ -168,8 +157,8 @@ decrementMasterPane = sendMessage (IncMasterN (-1))
 scratchPadHtop :: X ()
 scratchPadHtop = namedScratchpadAction myScratchpads "htop"
 
-scratchPadGotop :: X ()
-scratchPadGotop = namedScratchpadAction myScratchpads "gotop"
+scratchPadBtop :: X ()
+scratchPadBtop = namedScratchpadAction myScratchpads "btop"
 
 scratchPadTerminal :: X ()
 scratchPadTerminal = namedScratchpadAction myScratchpads "terminal"

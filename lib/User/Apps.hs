@@ -4,7 +4,6 @@ import XMonad
 
 import User.Spawn (safeSpawn)
 import User.Terminal
-import User.Workspaces (spawnToWorkspace)
 
 -- Launchers
 
@@ -14,7 +13,7 @@ dmenuRun = spawn "dmenu_run -c -bw 1 -l 10"
 -- Scratch Pads
 
 openScratchPad :: X ()
-openScratchPad = launchTUI "scratch-pad" (Just "Scratch Pad") (Just "90x30")
+openScratchPad = launchTUI "scratch-open" (Just "Scratch Pad") (Just "90x30")
 
 openWorkScratchPad :: X ()
 openWorkScratchPad =
@@ -24,6 +23,9 @@ openWorkScratchPad =
         (Just "90x30")
 
 -- Terminals
+
+openSession :: X ()
+openSession = launchTUI "session-open" Nothing Nothing
 
 openTmux :: X ()
 openTmux = launchTUI "tmux" (Just "Tmux-Deluxe") Nothing
@@ -73,24 +75,18 @@ openLoDraw = spawn "libreoffice --draw"
 -- Browsers
 
 openBrowser :: X ()
-openBrowser = spawn "brave"
+openBrowser = safeSpawn "browser-open"
 
 openVivaldi :: X ()
 openVivaldi = spawn "vivaldi-stable"
-
-openSurf :: X ()
-openSurf = spawn "surf"
 
 openLuakit :: X ()
 openLuakit = spawn "luakit"
 
 openArchWiki :: X ()
-openArchWiki = safeSpawn "arch-wiki"
+openArchWiki = safeSpawn "wiki-open"
 
 -- Design
-
-openFigma :: X ()
-openFigma = spawn "figma-linux"
 
 openBlender :: X ()
 openBlender = spawn "blender"
@@ -106,8 +102,8 @@ openGlances = launchTUI "glances" Nothing Nothing
 openHtop :: X ()
 openHtop = launchTUI "htop" Nothing Nothing
 
-openGotop :: X ()
-openGotop = launchTUI "gotop" Nothing Nothing
+openBtop :: X ()
+openBtop = launchTUI "btop" Nothing Nothing
 
 -- Wikis
 
@@ -122,6 +118,3 @@ openPersonalWiki =
 
 openZathura :: X ()
 openZathura = spawn "zathura"
-
-runMatrixOnMisc :: X ()
-runMatrixOnMisc = spawnToWorkspace "st -e unimatrix -s 96" "Misc"

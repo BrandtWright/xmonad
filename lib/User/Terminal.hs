@@ -4,6 +4,7 @@ module User.Terminal
     , launchTerm
     , launchTUI
     , launchFloatingTUI
+    , launchHeldTUI
     ) where
 
 import Data.Maybe (catMaybes)
@@ -66,3 +67,9 @@ launchFloatingTUI command geometry =
                 , termTitle = Just floatingTitle
                 , termGeom = Just geometry
                 }
+
+{- | A floating terminal for a command that ends by itself: key-wait keeps it
+open, with the command's result, until a key is pressed.
+-}
+launchHeldTUI :: String -> String -> X ()
+launchHeldTUI command = launchFloatingTUI ("key-wait " ++ command)

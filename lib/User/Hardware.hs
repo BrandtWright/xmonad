@@ -20,27 +20,31 @@ openAppMenu =
 -- Mouse
 
 toggleTouchPad :: X ()
-toggleTouchPad = safeSpawn "touchpad-toggle.sh"
+toggleTouchPad = safeSpawn "touchpad toggle"
 
 -- Network
 
 -- A small terminal, so the sudo password prompt has somewhere to appear.
 toggleVpn :: X ()
-toggleVpn = launchFloatingTUI "anykey vpn toggle" "60x8"
+toggleVpn = launchHeldTUI "vpn toggle" "60x8"
+
+-- Lists the networks in reach, and remembers the one chosen.
+joinWifi :: X ()
+joinWifi = launchHeldTUI "sudo wifi-menu" "100x30"
 
 -- Sound
 
 increaseVolume :: X ()
-increaseVolume = safeSpawn "volume-control up"
+increaseVolume = safeSpawn "volume up"
 
 decreaseVolume :: X ()
-decreaseVolume = safeSpawn "volume-control down"
+decreaseVolume = safeSpawn "volume down"
 
 toggleVolume :: X ()
-toggleVolume = safeSpawn "volume-control toggle"
+toggleVolume = safeSpawn "volume toggle"
 
 selectPulseAudioSink :: X ()
-selectPulseAudioSink = safeSpawn "volume-control select"
+selectPulseAudioSink = safeSpawn "volume select"
 
 openAlsaMixer :: X ()
 openAlsaMixer = launchFloatingTUI "alsamixer" "120x30"

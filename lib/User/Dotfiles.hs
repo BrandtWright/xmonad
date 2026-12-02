@@ -5,10 +5,10 @@ import XMonad
 import User.Terminal
 
 stageDotfiles :: X ()
-stageDotfiles = launchFloatingTUI "anykey stage-dotfiles" "120x40"
+stageDotfiles = launchHeldTUI "dotfile-stage" "120x40"
 
 editDotfiles :: X ()
-editDotfiles = launchTUI "edit-dotfiles" (Just "Dotfiles") Nothing
+editDotfiles = launchTUI "dotfile-edit" (Just "Dotfiles") Nothing
 
 editScripts :: X ()
-editScripts = launchTUI "edit-scripts" (Just "Scripts") Nothing
+editScripts = launchTUI "script-edit" (Just "Scripts") Nothing

@@ -7,22 +7,22 @@ import User.Spawn (safeSpawn)
 -- Dictionaries
 
 dictLookup :: X ()
-dictLookup = safeSpawn "dmenu-dict"
+dictLookup = safeSpawn "word-define"
 
 -- Thesauri
 
 thesaurusLookup :: X ()
-thesaurusLookup = safeSpawn "dmenu-thesaurus"
+thesaurusLookup = safeSpawn "word-synonyms"
 
 -- Calculators
 
-dmenuCalculator :: X ()
-dmenuCalculator = safeSpawn "dmenu-calc"
+quickCalculator :: X ()
+quickCalculator = safeSpawn "calculator-open"
 
 openQalculate :: X ()
 openQalculate = safeSpawn "qalculate-gtk"
 
 -- Screenshots
 
-dmenuShot :: X ()
-dmenuShot = safeSpawn "dmenu_shot"
+takeScreenshot :: X ()
+takeScreenshot = safeSpawn "flameshot gui"

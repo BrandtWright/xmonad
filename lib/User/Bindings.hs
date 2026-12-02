@@ -156,7 +156,7 @@ allBindings =
             , Action shiftSuper xK_l "Expand Master Pane" "MS-L" expandMasterPane
             , Action shiftSuper xK_f "True Full Screen" "MS-F" toggleTrueFullScreen
             , Action shiftSuper xK_m "Open App Menu" "MS-M" openAppMenu
-            , Action shiftSuper xK_Return "Open Tmux Delux" "MS-Return" (spawn "st tmux-delux")
+            , Action shiftSuper xK_Return "Open Tmux Session" "MS-Return" openSession
             , Action shiftSuper xK_slash "Open Floating Terminal" "MS-/" launchTerm
             , Action shiftSuper xK_semicolon "Search Keybinds" "MS-;" searchKeyBinds
             ]
@@ -328,7 +328,6 @@ allBindings =
             "Browsers"
             [ Action 0 xK_b "Brave" "M-O, B, B" openBrowser
             , Action 0 xK_v "Vivaldi" "M-O, B, V" openVivaldi
-            , Action 0 xK_s "Surf" "M-O, B, S" openSurf
             , Action 0 xK_l "Luakit" "M-O, B, L" openLuakit
             ]
         , Group
@@ -347,7 +346,7 @@ allBindings =
             xK_s
             "System Monitor"
             [ Action 0 xK_h "Htop" "M-O, S, H" openHtop
-            , Action 0 xK_g "Gotop" "M-O, S, G" openGotop
+            , Action 0 xK_b "Btop" "M-O, S, B" openBtop
             , Action 0 xK_l "Glances" "M-O, S, L" openGlances
             ]
         , Group
@@ -355,7 +354,6 @@ allBindings =
             xK_d
             "Design Tools"
             [ Action 0 xK_g "Gimp" "M-O, D, G" openGimp
-            , Action 0 xK_f "Figma" "M-O, D, F" openFigma
             , Action 0 xK_b "Blender" "M-O, D, B" openBlender
             ]
         , Group
@@ -371,7 +369,6 @@ allBindings =
             [ Action 0 xK_p "Personal Wiki" "M-O, W, P" openPersonalWiki
             , Action 0 xK_a "Arch Wiki" "M-O, W, A" openArchWiki
             ]
-        , Action 0 xK_z "Matrix on Misc" "M-O, Z" runMatrixOnMisc
         , Action 0 xK_t "Tmux" "M-O, T" openTmux
         , Action 0 xK_n "Create Note" "M-O, N" createNote
         , Action 0 xK_r "Zathura" "M-O, R" openZathura
@@ -388,9 +385,8 @@ allBindings =
             0
             xK_m
             "Menu"
-            [ Action 0 xK_o "Open Menu Bookmarks" "M-M, M, O" openMenuBookmarks
+            [ Action 0 xK_o "Commands" "M-M, M, O" findCommand
             ]
-        , Action 0 xK_d "Directory Bookmark" "M-M, D" openDirectoryBookmark
         ]
     , -- Search (M-s prefix)
       Group
@@ -411,9 +407,9 @@ allBindings =
             [ Action 0 xK_d "Dmenu" "M-S, E, D" dmenuEmojis
             , Action 0 xK_f "Fzf" "M-S, E, F" fzfEmojis
             ]
-        , Action 0 xK_m "Man Pages" "M-S, M" dmenuMan
+        , Action 0 xK_m "Man Pages" "M-S, M" findManPage
         , Action 0 xK_n "Notes" "M-S, N" findNote
-        , Action 0 xK_c "Cht.sh" "M-S, C" searchChtSh
+        , Action 0 xK_c "Commands" "M-S, C" findCommand
         , Action 0 xK_l "TLDR" "M-S, l" searchTldr
         ]
     , -- Utilities (M-u prefix)
@@ -421,9 +417,9 @@ allBindings =
         super
         xK_u
         "Utilities"
-        [ Action 0 xK_c "Quick Calc" "M-U, C" dmenuCalculator
+        [ Action 0 xK_c "Quick Calc" "M-U, C" quickCalculator
         , Action 0 xK_q "Qalculate" "M-U, Q" openQalculate
-        , Action 0 xK_Print "Screenshot" "M-U, Print" dmenuShot
+        , Action 0 xK_Print "Screenshot" "M-U, Print" takeScreenshot
         , Action 0 xK_d "Dictionary" "M-U, D" dictLookup
         , Action 0 xK_t "Thesaurus" "M-U, T" thesaurusLookup
         ]
@@ -441,7 +437,7 @@ allBindings =
         super
         xK_r
         "Scratch Pads"
-        [ Action 0 xK_g "Gotop" "M-R, G" scratchPadGotop
+        [ Action 0 xK_b "Btop" "M-R, B" scratchPadBtop
         , Action 0 xK_h "Htop" "M-R, H" scratchPadHtop
         ]
     , -- Tasks (M-t prefix)
@@ -473,6 +469,7 @@ allBindings =
             xK_n
             "Network"
             [ Action 0 xK_v "Toggle VPN" "M-A, N, V" toggleVpn
+            , Action 0 xK_w "Join Wi-Fi" "M-A, N, W" joinWifi
             ]
         , Group
             0
@@ -537,7 +534,7 @@ toTreeNodes = map toNode
 -- | Display all keybindings in dmenu and execute selected action
 searchKeyBinds :: X ()
 searchKeyBinds = do
-    result <- menuMapArgs "dmenu-center" ["-i", "-p", "Keybindings:"] actionMap
+    result <- menuMapArgs "pick" ["Keybindings"] actionMap
     case result of
         Just action -> action
         Nothing -> return ()
@@ -567,7 +564,7 @@ viewKeyBinds =
     spawn $
         "echo "
             ++ shellQuote markdown
-            ++ " | pandoc -f markdown -t pdf | zathura -c ~/.config/zathura/zathura-dark - &"
+            ++ " | pandoc -f markdown -t pdf --pdf-engine=typst | zathura -c ~/.config/zathura/zathura-dark - &"
   where
     markdown = unlines $ ["# XMonad Keybindings", ""] ++ generateMarkdown 2 allBindings
 

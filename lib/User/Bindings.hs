@@ -157,7 +157,7 @@ allBindings =
             , Action shiftSuper xK_f "True Full Screen" "MS-F" toggleTrueFullScreen
             , Action shiftSuper xK_m "Open App Menu" "MS-M" openAppMenu
             , Action shiftSuper xK_Return "Open Tmux Session" "MS-Return" openSession
-            , Action shiftSuper xK_slash "Open Floating Terminal" "MS-/" launchTerm
+            , Action shiftSuper xK_slash "Open Floating Terminal" "MS-/" launchFloatingTerm
             , Action shiftSuper xK_semicolon "Search Keybinds" "MS-;" searchKeyBinds
             ]
         , Group
@@ -216,21 +216,21 @@ allBindings =
             super
             xK_i
             "Go to Workspace"
-            [ Action 0 xK_s "System" "M-W, I, S" (toggleOrView wsSystem)
-            , Action 0 xK_w "Web" "M-W, I, W" (toggleOrView wsWeb)
-            , Action 0 xK_a "AI" "M-W, I, A" (toggleOrView wsAi)
-            , Action 0 xK_o "Office" "M-W, I, O" (toggleOrView wsOffice)
-            , Action 0 xK_e "Phone" "M-W, I, E" (toggleOrView wsPhone)
-            , Action 0 xK_n "News" "M-W, I, N" (toggleOrView wsNews)
-            , Action 0 xK_r "RSS" "M-W, I, R" (toggleOrView wsRss)
-            , Action 0 xK_i "Social" "M-W, I, I" (toggleOrView wsSocial)
-            , Action 0 xK_g "Graphics" "M-W, I, G" (toggleOrView wsGraphics)
-            , Action 0 xK_v "Video" "M-W, I, V" (toggleOrView wsVideo)
-            , Action 0 xK_m "Music" "M-W, I, M" (toggleOrView wsMusic)
-            , Action 0 xK_f "Finance" "M-W, I, F" (toggleOrView wsFinance)
-            , Action 0 xK_k "Work" "M-W, I, K" (toggleOrView wsWork)
-            , Action 0 xK_c "Misc" "M-W, I, C" (toggleOrView wsMisc)
-            , Action 0 xK_y "Next Empty" "M-W, I, Y" moveToNextEmptyWorkspace
+            [ Action 0 xK_s "System" "M-W, M-I, S" (toggleOrView wsSystem)
+            , Action 0 xK_w "Web" "M-W, M-I, W" (toggleOrView wsWeb)
+            , Action 0 xK_a "AI" "M-W, M-I, A" (toggleOrView wsAi)
+            , Action 0 xK_o "Office" "M-W, M-I, O" (toggleOrView wsOffice)
+            , Action 0 xK_e "Phone" "M-W, M-I, E" (toggleOrView wsPhone)
+            , Action 0 xK_n "News" "M-W, M-I, N" (toggleOrView wsNews)
+            , Action 0 xK_r "RSS" "M-W, M-I, R" (toggleOrView wsRss)
+            , Action 0 xK_i "Social" "M-W, M-I, I" (toggleOrView wsSocial)
+            , Action 0 xK_g "Graphics" "M-W, M-I, G" (toggleOrView wsGraphics)
+            , Action 0 xK_v "Video" "M-W, M-I, V" (toggleOrView wsVideo)
+            , Action 0 xK_m "Music" "M-W, M-I, M" (toggleOrView wsMusic)
+            , Action 0 xK_f "Finance" "M-W, M-I, F" (toggleOrView wsFinance)
+            , Action 0 xK_k "Work" "M-W, M-I, K" (toggleOrView wsWork)
+            , Action 0 xK_c "Misc" "M-W, M-I, C" (toggleOrView wsMisc)
+            , Action 0 xK_y "Next Empty" "M-W, M-I, Y" moveToNextEmptyWorkspace
             ]
         ]
     , -- Window Commands (M-n prefix)
@@ -257,7 +257,7 @@ allBindings =
         , Action shiftSuper xK_k "Expand" "M-N, MS-K" expandWindow
         , Action shiftSuper xK_h "Shrink Master" "M-N, MS-H" shrinkMasterPane
         , Action shiftSuper xK_l "Expand Master" "M-N, MS-L" expandMasterPane
-        , Action super xK_p "Rotate Down" "M-N, MC-P" rotateWindowsDown
+        , Action controlSuper xK_p "Rotate Down" "M-N, MC-P" rotateWindowsDown
         , Action controlSuper xK_n "Rotate Up" "M-N, MC-N" rotateWindowsUp
         , Action shiftMask xK_a "Kill Other Copies" "M-N, S-A" killOtherWindowCopies
         , Group
@@ -287,7 +287,7 @@ allBindings =
             , Action 0 xK_w "Web" "M-N, P, W" (pushWindowToWorkspace wsWeb)
             , Action 0 xK_a "AI" "M-N, P, A" (pushWindowToWorkspace wsAi)
             , Action 0 xK_o "Office" "M-N, P, O" (pushWindowToWorkspace wsOffice)
-            , Action 0 xK_m "Phone" "M-N, P, E" (pushWindowToWorkspace wsPhone)
+            , Action 0 xK_e "Phone" "M-N, P, E" (pushWindowToWorkspace wsPhone)
             , Action 0 xK_n "News" "M-N, P, N" (pushWindowToWorkspace wsNews)
             , Action 0 xK_r "RSS" "M-N, P, R" (pushWindowToWorkspace wsRss)
             , Action 0 xK_i "Social" "M-N, P, I" (pushWindowToWorkspace wsSocial)
@@ -373,7 +373,6 @@ allBindings =
         , Action 0 xK_t "Tmux" "M-O, T" openTmux
         , Action 0 xK_n "Create Note" "M-O, N" createNote
         , Action 0 xK_r "Zathura" "M-O, R" openZathura
-        , Action 0 xK_s "Scratch Pad" "M-O, S" (spawn "st sesh connect ~/data/projects/scratch")
         ]
     , -- Bookmarks (M-m prefix)
       Group
@@ -411,7 +410,7 @@ allBindings =
         , Action 0 xK_m "Man Pages" "M-S, M" findManPage
         , Action 0 xK_n "Notes" "M-S, N" findNote
         , Action 0 xK_c "Commands" "M-S, C" findCommand
-        , Action 0 xK_l "TLDR" "M-S, l" searchTldr
+        , Action 0 xK_l "TLDR" "M-S, L" searchTldr
         ]
     , -- Utilities (M-u prefix)
       Group

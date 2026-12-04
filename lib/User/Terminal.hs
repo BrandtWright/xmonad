@@ -3,6 +3,7 @@ module User.Terminal
     , floatingName
     , popupName
     , launchTerm
+    , launchFloatingTerm
     , launchTUI
     , launchFloatingTUI
     , launchHeldTUI
@@ -49,6 +50,9 @@ buildTermCmd cfg =
 
 launchTerm :: X ()
 launchTerm = spawn $ buildTermCmd defaultTerm
+
+launchFloatingTerm :: X ()
+launchFloatingTerm = spawn $ buildTermCmd defaultTerm{termName = Just floatingName}
 
 launchTUI :: String -> Maybe String -> Maybe String -> X ()
 launchTUI command title geometry =

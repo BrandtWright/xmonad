@@ -13,14 +13,11 @@ dmenuRun = spawn "dmenu_run -c -bw 1 -l 10"
 -- Scratch Pads
 
 openScratchPad :: X ()
-openScratchPad = launchTUI "scratch-open" (Just "Scratch Pad") (Just "90x30")
+openScratchPad = launchFloatingTUI "scratch-open" "90x30"
 
 openWorkScratchPad :: X ()
 openWorkScratchPad =
-    launchTUI
-        "nvim $HOME/data/projects/work/scratch.md"
-        (Just "Scratch Pad")
-        (Just "90x30")
+    launchFloatingTUI "nvim $HOME/data/projects/work/scratch.md" "90x30"
 
 -- Terminals
 

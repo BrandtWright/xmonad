@@ -10,6 +10,8 @@ import XMonad.Layout.Spacing
 import XMonad.StackSet qualified as W
 import XMonad.Util.NamedScratchpad
 
+import User.Terminal (popupName, terminalName)
+
 -- Workspace Names
 wsSystem, wsWeb, wsAi, wsOffice, wsPhone :: String
 wsNews, wsRss, wsSocial, wsGraphics :: String
@@ -68,8 +70,8 @@ myScratchpads :: [NamedScratchpad]
 myScratchpads =
     [ NS
         "htop"
-        "st -e htop"
-        (title =? "htop")
+        "st -n htop -e htop"
+        (appName =? "htop")
         ( customFloating $
             W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)
         )
@@ -82,8 +84,8 @@ myScratchpads =
         )
     , NS
         "terminal"
-        "st"
-        (title =? "st")
+        (terminalName ++ " -n " ++ popupName)
+        (appName =? popupName)
         ( customFloating $
             W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)
         )

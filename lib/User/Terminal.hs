@@ -1,6 +1,7 @@
 module User.Terminal
     ( terminalName
-    , floatingTitle
+    , floatingName
+    , popupName
     , launchTerm
     , launchTUI
     , launchFloatingTUI
@@ -13,19 +14,26 @@ import XMonad (X, spawn)
 terminalName :: String
 terminalName = "st"
 
--- | Title matched by manage hook for floating terminals
-floatingTitle :: String
-floatingTitle = "Terminal Quick Picker"
+{- | Names for terminal windows that XMonad places itself. `st -n NAME` sets the
+first part of the window's WM_CLASS, which `appName` matches. It's fixed when
+the window opens, while the title is free for the shell and programs to change.
+-}
+floatingName :: String
+floatingName = "st-float" -- centred, at the size it asks for
+
+popupName :: String
+popupName = "st-popup" -- the terminal scratchpad, one window
 
 -- | Configuration for building terminal commands
 data TermConfig = TermConfig
-    { termTitle :: Maybe String -- -t flag (also used for manage hook matching)
+    { termName :: Maybe String -- -n flag (matched by the manage hook)
+    , termTitle :: Maybe String -- -t flag
     , termGeom :: Maybe String -- -g flag (geometry, e.g. "120x40")
     , termExec :: Maybe String -- -e command (Nothing = no -e flag)
     }
 
 defaultTerm :: TermConfig
-defaultTerm = TermConfig Nothing Nothing Nothing
+defaultTerm = TermConfig Nothing Nothing Nothing Nothing
 
 -- | Build a terminal command string from config
 buildTermCmd :: TermConfig -> String
@@ -33,20 +41,14 @@ buildTermCmd cfg =
     unwords $
         catMaybes
             [ Just terminalName
+            , ("-n " ++) <$> termName cfg
             , ("-t '" ++) . (++ "'") <$> termTitle cfg -- wrap title in shell quotes
             , ("-g " ++) <$> termGeom cfg
             , ("-e " ++) <$> termExec cfg
             ]
 
 launchTerm :: X ()
-launchTerm =
-    spawn $
-        buildTermCmd
-            defaultTerm
-                { termExec = Nothing
-                , termTitle = Just "Terminal"
-                , termGeom = Nothing
-                }
+launchTerm = spawn $ buildTermCmd defaultTerm
 
 launchTUI :: String -> Maybe String -> Maybe String -> X ()
 launchTUI command title geometry =
@@ -64,7 +66,7 @@ launchFloatingTUI command geometry =
         buildTermCmd
             defaultTerm
                 { termExec = Just command
-                , termTitle = Just floatingTitle
+                , termName = Just floatingName
                 , termGeom = Just geometry
                 }
 

@@ -106,6 +106,8 @@ allBindings =
             , Action super xK_d "Open Scratch Pad" "M-D" openScratchPad
             , Action super xK_p "Dmenu Run" "M-P" dmenuRun
             , Action super xK_slash "Scratch Pad Terminal" "M-/" scratchPadTerminal
+            , Action super xK_g "Go to Urgent Window" "M-G" focusUrgentWindow
+            , Action super xK_BackSpace "Close Notification" "M-Backspace" closeNotification
             , Action super xK_F1 "Restart Picom" "M-F1" restartPicom
             , Group
                 super
@@ -158,6 +160,7 @@ allBindings =
             , Action shiftSuper xK_m "Open App Menu" "MS-M" openAppMenu
             , Action shiftSuper xK_Return "Open Tmux Session" "MS-Return" openSession
             , Action shiftSuper xK_slash "Open Floating Terminal" "MS-/" launchFloatingTerm
+            , Action shiftSuper xK_BackSpace "Last Notification" "MS-Backspace" lastNotification
             , Action shiftSuper xK_semicolon "Search Keybinds" "MS-;" searchKeyBinds
             ]
         , Group
@@ -176,6 +179,11 @@ allBindings =
             , Action 0 xF86XK_AudioMute "Toggle Mute" "AudioMute" toggleVolume
             , Action 0 xF86XK_MonBrightnessUp "Increase Brightness" "BrightUp" increaseBrightness
             , Action 0 xF86XK_MonBrightnessDown "Decrease Brightness" "BrightDown" decreaseBrightness
+            , Action 0 xF86XK_AudioMicMute "Toggle Microphone" "AudioMicMute" toggleMicrophone
+            , Action 0 xF86XK_AudioPlay "Play or Pause" "AudioPlay" playPause
+            , Action 0 xF86XK_AudioNext "Next Track" "AudioNext" nextTrack
+            , Action 0 xF86XK_AudioPrev "Previous Track" "AudioPrev" previousTrack
+            , Action 0 xK_Print "Screenshot" "Print" takeScreenshot
             ]
         ]
     , -- XMonad Commands (M-q prefix)

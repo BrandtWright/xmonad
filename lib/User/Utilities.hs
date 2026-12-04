@@ -26,3 +26,12 @@ openQalculate = safeSpawn "qalculate-gtk"
 
 takeScreenshot :: X ()
 takeScreenshot = safeSpawn "flameshot gui"
+
+-- Notifications
+
+closeNotification :: X ()
+closeNotification = safeSpawn "dunstctl close"
+
+-- | Show the last one that closed, then the one before it, and so on
+lastNotification :: X ()
+lastNotification = safeSpawn "dunstctl history-pop"

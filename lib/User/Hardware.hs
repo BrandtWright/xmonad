@@ -43,6 +43,20 @@ decreaseVolume = safeSpawn "volume down"
 toggleVolume :: X ()
 toggleVolume = safeSpawn "volume toggle"
 
+toggleMicrophone :: X ()
+toggleMicrophone = safeSpawn "volume -m toggle"
+
+-- Players: whichever one played last, a browser's too
+
+playPause :: X ()
+playPause = safeSpawn "playerctl play-pause"
+
+nextTrack :: X ()
+nextTrack = safeSpawn "playerctl next"
+
+previousTrack :: X ()
+previousTrack = safeSpawn "playerctl previous"
+
 selectPulseAudioSink :: X ()
 selectPulseAudioSink = safeSpawn "volume select"
 

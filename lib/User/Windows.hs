@@ -4,6 +4,7 @@ import XMonad
 import XMonad.Actions.CopyWindow
 import XMonad.Actions.CycleWS
 import XMonad.Actions.RotSlaves
+import XMonad.Hooks.UrgencyHook (focusUrgent)
 import XMonad.Layout.ResizableTile
 import XMonad.Prompt
 import XMonad.Prompt.Window
@@ -20,6 +21,10 @@ focusNextWindow = windows W.focusDown
 
 focusPrevWindow :: X ()
 focusPrevWindow = windows W.focusUp
+
+-- | Go to the window that last asked for attention, on any workspace
+focusUrgentWindow :: X ()
+focusUrgentWindow = focusUrgent
 
 gotoWindow :: X ()
 gotoWindow = windowPrompt defaultPickerConfig{autoComplete = Just 500000} Goto allWindows

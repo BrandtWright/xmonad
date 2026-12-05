@@ -43,8 +43,23 @@ decreaseVolume = safeSpawn "volume down"
 toggleVolume :: X ()
 toggleVolume = safeSpawn "volume toggle"
 
+-- Microphone
+
+increaseMicrophone :: X ()
+increaseMicrophone = safeSpawn "volume -m up"
+
+decreaseMicrophone :: X ()
+decreaseMicrophone = safeSpawn "volume -m down"
+
 toggleMicrophone :: X ()
 toggleMicrophone = safeSpawn "volume -m toggle"
+
+selectMicrophone :: X ()
+selectMicrophone = safeSpawn "volume -m select"
+
+-- The mixer's recording view: the microphones' levels.
+openAlsaCaptureMixer :: X ()
+openAlsaCaptureMixer = launchFloatingTUI "alsamixer -V capture" "120x30"
 
 -- Players: whichever one played last, a browser's too
 

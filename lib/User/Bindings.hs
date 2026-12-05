@@ -482,12 +482,37 @@ allBindings =
         , Group
             0
             xK_s
-            "Sound"
+            "Speakers"
             [ Action 0 xK_u "Increase Volume" "M-A, S, U" increaseVolume
             , Action 0 xK_d "Decrease Volume" "M-A, S, D" decreaseVolume
             , Action 0 xK_t "Toggle Mute" "M-A, S, T" toggleVolume
-            , Action 0 xK_s "Select Sink" "M-A, S, S" selectPulseAudioSink
+            , Action 0 xK_s "Select Output" "M-A, S, S" selectPulseAudioSink
             , Action 0 xK_o "Alsa Mixer" "M-A, S, O" openAlsaMixer
+            ]
+        , Group
+            0
+            xK_m
+            "Microphone"
+            [ Action 0 xK_u "Increase Volume" "M-A, M, U" increaseMicrophone
+            , Action 0 xK_d "Decrease Volume" "M-A, M, D" decreaseMicrophone
+            , Action 0 xK_t "Toggle Mute" "M-A, M, T" toggleMicrophone
+            , Action 0 xK_s "Select Microphone" "M-A, M, S" selectMicrophone
+            , Action 0 xK_o "Alsa Mixer, Recording" "M-A, M, O" openAlsaCaptureMixer
+            ]
+        , Group
+            0
+            xK_p
+            "Player"
+            [ Action 0 xK_p "Play or Pause" "M-A, P, P" playPause
+            , Action 0 xK_n "Next Track" "M-A, P, N" nextTrack
+            , Action 0 xK_b "Previous Track" "M-A, P, B" previousTrack
+            ]
+        , Group
+            0
+            xK_d
+            "Display"
+            [ Action 0 xK_u "Increase Brightness" "M-A, D, U" increaseBrightness
+            , Action 0 xK_d "Decrease Brightness" "M-A, D, D" decreaseBrightness
             ]
         ]
     ]

@@ -1,6 +1,6 @@
 {- | The key tree: its type, and what's made from it. User.Bindings says which
 keys do what; this module turns that into XMonad's keys, the TreeSelect menu,
-the key search and the PDF. Each key's hint ("M-A, S, U") is worked out from the keys themselves.
+the key search and the PDF. Each key's hint ("Super+A  S  U") is worked out from the keys themselves.
 -}
 module User.Keys (
     Binding (..),
@@ -45,7 +45,7 @@ data Hinted
 hinted :: [Binding] -> [Hinted]
 hinted = concatMap (go [])
   where
-    go path (Action m k desc a) = [HAction (intercalate ", " (path ++ [keyHint m k])) desc a]
+    go path (Action m k desc a) = [HAction (presses (path ++ [keyHint m k])) desc a]
     go path (Section name cs) = [HGroup name (concatMap (go path) cs)]
     go path (Group m k name cs) = [HGroup name (concatMap (go (path ++ [keyHint m k])) cs)]
 
@@ -53,12 +53,18 @@ hinted = concatMap (go [])
 -- Hints
 --------------------------------------------------------------------------------
 
--- | A key as the hints write it: "M-F", "MS-Space", "C-=", "AudioMute".
+{- | The presses that reach a key, two spaces apart: "Super+A  P  P". Each
+press is one word, its modifiers joined to its key by "+", so the spaces can
+only fall between presses.
+-}
+presses :: [String] -> String
+presses = intercalate "  "
+
+-- | One press, as it's said: "Super+F", "Super+Shift+Space", "Ctrl+=", "Mute".
 keyHint :: KeyMask -> KeySym -> String
-keyHint m k = prefix ++ keyName k
+keyHint m k = intercalate "+" (mods ++ [keyName k])
   where
-    mods = concat [s | (bit, s) <- [(mod4Mask, "M"), (controlMask, "C"), (shiftMask, "S")], m .&. bit /= 0]
-    prefix = if null mods then "" else mods ++ "-"
+    mods = [s | (bit, s) <- [(mod4Mask, "Super"), (controlMask, "Ctrl"), (shiftMask, "Shift")], m .&. bit /= 0]
 
 keyName :: KeySym -> String
 keyName k = fromMaybe (plain (keysymToString k)) (lookup k names)
@@ -69,15 +75,22 @@ keyName k = fromMaybe (plain (keysymToString k)) (lookup k names)
         | otherwise = s
     names =
         [ (xK_space, "Space")
+        , (xK_Return, "Enter")
         , (xK_BackSpace, "Backspace")
+        , (xK_Print, "PrtSc")
         , (xK_equal, "=")
         , (xK_minus, "-")
         , (xK_slash, "/")
         , (xK_comma, ",")
         , (xK_period, ".")
         , (xK_semicolon, ";")
-        , (xF86XK_AudioRaiseVolume, "AudioRaise")
-        , (xF86XK_AudioLowerVolume, "AudioLower")
+        , (xF86XK_AudioRaiseVolume, "VolUp")
+        , (xF86XK_AudioLowerVolume, "VolDown")
+        , (xF86XK_AudioMute, "Mute")
+        , (xF86XK_AudioMicMute, "MicMute")
+        , (xF86XK_AudioPlay, "Play")
+        , (xF86XK_AudioNext, "Next")
+        , (xF86XK_AudioPrev, "Prev")
         , (xF86XK_MonBrightnessUp, "BrightUp")
         , (xF86XK_MonBrightnessDown, "BrightDown")
         ]
@@ -105,7 +118,7 @@ duplicateKeys = level []
     level path bs =
         let here = concatMap flat bs
             dups = [keyHint m k | (i, (m, k)) <- zip [0 :: Int ..] here, (m, k) `elem` take i here]
-         in map (\h -> intercalate ", " (path ++ [h])) dups
+         in map (\h -> presses (path ++ [h])) dups
                 ++ concat [level (path ++ [keyHint m k]) cs | Group m k _ cs <- concatMap groups bs]
     flat (Section _ cs) = concatMap flat cs
     flat (Action m k _ _) = [(m, k)]

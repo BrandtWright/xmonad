@@ -456,6 +456,12 @@ searchKeyBinds = do
     actionMap :: M.Map String (X ())
     actionMap = M.fromList $ concatMap (collect "") (hinted allBindings)
 
+    -- The hints' column, as wide as the longest.
+    width :: Int
+    width = maximum (map length (concatMap hints (hinted allBindings)))
+    hints (HAction hint _ _) = [hint]
+    hints (HGroup _ children) = concatMap hints children
+
     collect :: String -> Hinted -> [(String, X ())]
     collect prefix (HAction hint desc action) =
         [(padHint hint ++ " " ++ (if null prefix then desc else prefix ++ " > " ++ desc), action)]
@@ -463,7 +469,7 @@ searchKeyBinds = do
         concatMap (collect (if null prefix then name else prefix ++ " > " ++ name)) children
 
     padHint :: String -> String
-    padHint h = h ++ replicate (14 - length h) ' '
+    padHint h = h ++ replicate (width - length h + 2) ' '
 
 -- | Generate PDF of all keybindings and display in zathura
 viewKeyBinds :: X ()
@@ -489,7 +495,8 @@ viewKeyBinds =
 
     -- Headings by depth, ## at the top, capped at Markdown's ######.
     toMarkdown :: Int -> Hinted -> [String]
-    toMarkdown _ (HAction hint desc _) = ["- **" ++ hint ++ "** — " ++ desc]
+    -- The keys as code, which keeps the two spaces between presses.
+    toMarkdown _ (HAction hint desc _) = ["- `" ++ hint ++ "` — " ++ desc]
     toMarkdown depth (HGroup name children) =
         ["", replicate (min depth 6) '#' ++ " " ++ name, ""]
             ++ generateMarkdown (depth + 1) children

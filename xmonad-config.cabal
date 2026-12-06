@@ -13,6 +13,7 @@ executable xmonad-config
     User.Dotfiles
     User.Git
     User.Hardware
+    User.Keys
     User.Prompts
     User.Search
     User.Session
@@ -34,7 +35,7 @@ executable xmonad-config
     , xmonad
     , xmonad-contrib
 
-  default-language:   Haskell2010
+  default-language:   GHC2021
   default-extensions: ImportQualifiedPost
   ghc-options:        -dynamic
 
@@ -44,5 +45,5 @@ executable xmonadctl
     , base
     , X11
 
-  default-language: Haskell2010
+  default-language: GHC2021
   ghc-options:      -dynamic

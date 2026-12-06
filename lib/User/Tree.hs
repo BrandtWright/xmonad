@@ -4,15 +4,16 @@ import Data.Map qualified as M
 import XMonad
 import XMonad.Actions.TreeSelect qualified as TS
 
-import User.Bindings (allBindings, toTreeNodes)
+import User.Keys (Binding, toTreeNodes)
 import User.Theme
 
 --------------------------------------------------------------------------------
 -- Launch Key Tree
 --------------------------------------------------------------------------------
 
-launchKeyTree :: X ()
-launchKeyTree = TS.treeselectAction keymapTreeConfig (toTreeNodes allBindings)
+-- | The tree as a menu: pick an action to run it.
+launchKeyTree :: [Binding] -> X ()
+launchKeyTree = TS.treeselectAction keymapTreeConfig . toTreeNodes
 
 --------------------------------------------------------------------------------
 -- TreeSelect Config

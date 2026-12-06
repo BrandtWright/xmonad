@@ -41,38 +41,42 @@ wsMisc = "Misc"
 wsType :: String -> WSType
 wsType name = WSIs (return (\ws -> W.tag ws == name))
 
--- All workspaces
-myWorkspaces :: [String]
-myWorkspaces =
-    [ wsSystem
-    , wsWeb
-    , wsAi
-    , wsOffice
-    , wsPhone
-    , wsGraphics
-    , wsNews
-    , wsRss
-    , wsVideo
-    , wsMusic
-    , wsFinance
-    , wsSocial
-    , wsWork
-    , wsMisc
+{- | The workspaces, in the bar's order, each with the key that picks it in
+the menus (Super+I, then the key; and the window menu's pull and send).
+-}
+workspaceKeys :: [(KeySym, WorkspaceId)]
+workspaceKeys =
+    [ (xK_s, wsSystem)
+    , (xK_w, wsWeb)
+    , (xK_a, wsAi)
+    , (xK_o, wsOffice)
+    , (xK_e, wsPhone)
+    , (xK_g, wsGraphics)
+    , (xK_n, wsNews)
+    , (xK_r, wsRss)
+    , (xK_v, wsVideo)
+    , (xK_m, wsMusic)
+    , (xK_f, wsFinance)
+    , (xK_i, wsSocial)
+    , (xK_k, wsWork)
+    , (xK_c, wsMisc)
     ]
 
--- Current Layout
+myWorkspaces :: [String]
+myWorkspaces = map snd workspaceKeys
+
 myScratchpads :: [NamedScratchpad]
 myScratchpads =
     [ NS
         "htop"
-        "st -n htop -e htop"
+        (terminalName ++ " -n htop -e htop")
         (appName =? "htop")
         ( customFloating $
             W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)
         )
     , NS
         "btop"
-        "st -n btop -e btop"
+        (terminalName ++ " -n btop -e btop")
         (appName =? "btop")
         ( customFloating $
             W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)

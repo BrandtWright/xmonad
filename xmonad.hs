@@ -51,11 +51,10 @@ import XMonad.Util.NamedScratchpad
 import XMonad.Util.Run
 import XMonad.Util.SpawnOnce
 
-import User.Bindings (allBindings, toXMonadKeys)
+import User.Bindings (keyMap, reportDuplicateKeys)
 import User.Session (lockScreen, recompileAndRestartXmonad, recompileXmonad, restartXmonad)
 import User.Terminal
 import User.Theme
-import User.Tree (launchKeyTree)
 import User.Windows (closeWindow)
 import User.Workspaces
 
@@ -64,9 +63,7 @@ import User.Workspaces
 --------------------------------------------------------------------------------
 
 myKeys :: XConfig l -> M.Map (KeyMask, KeySym) (X ())
-myKeys _ =
-    M.union (toXMonadKeys allBindings) $
-        M.fromList [((mod4Mask, xK_semicolon), launchKeyTree)]
+myKeys _ = keyMap
 
 myBorderWidth = 1
 
@@ -214,6 +211,7 @@ myLogHook h = dynamicLogWithPP $ filterOutWsPP [scratchpadWorkspaceTag] wsPP{ppO
 -- per-workspace layout choices. By default, do nothing.
 --------------------------------------------------------------------------------
 myStartupHook = do
+    reportDuplicateKeys
     spawnOnce "picom -bc"
     spawnOnce "xrdb -merge $HOME/.Xresources"
 

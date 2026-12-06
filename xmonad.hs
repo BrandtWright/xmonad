@@ -26,7 +26,8 @@ import Data.Monoid
 import Data.Ratio
 import System.Exit (exitSuccess)
 import XMonad
-import XMonad.Hooks.DynamicLog
+import XMonad.Hooks.StatusBar
+import XMonad.Hooks.StatusBar.PP
 import XMonad.Hooks.EwmhDesktops
 import XMonad.Hooks.InsertPosition
 import XMonad.Hooks.ManageDocks
@@ -47,7 +48,6 @@ import XMonad.Layout.ThreeColumns
 import XMonad.StackSet qualified as W
 import XMonad.Util.Loggers
 import XMonad.Util.NamedScratchpad
-import XMonad.Util.Run
 import XMonad.Util.SpawnOnce
 
 import User.Bindings (keyMap, reportDuplicateKeys)
@@ -187,21 +187,6 @@ myServerCommands =
 myEventHook :: Event -> X All
 myEventHook = serverModeEventHookCmd' $ return myServerCommands
 
----------------------------------------------------------------------------------
--- Logging
----------------------------------------------------------------------------------
--- Perform an arbitrary action on each internal state change or X event.
--- See the 'XMonad.Hooks.DynamicLog' extension for examples.
---
---     NOTE:
---
---    EwmhDesktops users should use the 'ewmh' function from:
---    XMonad.Hooks.EwmhDesktops to modify their defaultConfig as a whole.
---    It will add EWMH logHook actions to your custom log hook by
---    combining it with ewmhDesktopsLogHook.
---------------------------------------------------------------------------------
-myLogHook h = dynamicLogWithPP $ filterOutWsPP [scratchpadWorkspaceTag] wsPP{ppOutput = hPutStrLn h}
-
 --------------------------------------------------------------------------------
 -- Startup
 --------------------------------------------------------------------------------
@@ -254,7 +239,16 @@ myManageHook =
 --------------------------------------------------------------------------------
 -- Xmobar
 --------------------------------------------------------------------------------
-myWsBar = "xmobar $HOME/.config/xmobar/xmobarrc"
+{- | xmobar, started and stopped with XMonad (stopped on a restart too, so
+copies don't pile up), reading the workspaces, the layout and the title from
+the _XMONAD_LOG property (xmobar's XMonadLog), not from a pipe: so xmobar can
+be restarted on its own, after its settings change.
+-}
+myStatusBar :: StatusBarConfig
+myStatusBar =
+    statusBarProp
+        "xmobar $HOME/.config/xmobar/xmobarrc"
+        (pure (filterOutWsPP [scratchpadWorkspaceTag] myPP))
 
 myLayoutPrinter :: String -> String
 myLayoutPrinter layout = xmobarColor primaryAccentForeground primaryAccentBackground icon
@@ -270,30 +264,32 @@ myLayoutPrinter layout = xmobarColor primaryAccentForeground primaryAccentBackgr
         | layout == layoutThreeColMidName = "mid"
         | otherwise = "tabbed"
 
-wsPP =
+myPP =
     xmobarPP
-        { ppOrder = \(ws : l : t : xs : _) -> [l, ws, xs, t]
+        { ppOrder = order
         , ppCurrent = xmobarColor primaryAccentForeground primaryAccentBackground . const "●"
         , ppUrgent = xmobarColor colorRed primaryAccentBackground . const "●"
         , ppVisible = xmobarColor colorGreen primaryAccentBackground . const "⦿"
         , ppHidden = xmobarColor colorBrightBlack primaryAccentBackground . const "●"
         , ppHiddenNoWindows = xmobarColor colorBrightBlack primaryAccentBackground . const "○"
         , ppTitle = xmobarColor primaryAccentForeground primaryAccentBackground . pad . shorten 50
-        , ppOutput = putStrLn
         , ppWsSep = " "
         , ppSep = "   "
         , ppLayout = myLayoutPrinter
         , ppExtras = [lWorkspaceName]
         }
   where
+    -- The layout, the workspaces, the workspace's name, then the title.
+    order (ws : l : t : extras) = [l, ws] ++ extras ++ [t]
+    order other = other
     lWorkspaceName = xmobarColorL primaryAccentForeground primaryAccentBackground . padL . padL $ logCurrent
 
 -- XMonad.EntryPoint
 
-main = do
-    wsbar <- spawnPipe myWsBar
+main :: IO ()
+main =
     xmonad $
-        ewmh . docks $
+        withSB myStatusBar . ewmh . docks $
             withUrgencyHook NoUrgencyHook $
                 def
                     { terminal = terminalName
@@ -308,6 +304,5 @@ main = do
                     , layoutHook = myLayoutHook
                     , manageHook = myManageHook <+> namedScratchpadManageHook myScratchpads
                     , handleEventHook = myEventHook
-                    , logHook = myLogHook wsbar
                     , startupHook = myStartupHook
                     }

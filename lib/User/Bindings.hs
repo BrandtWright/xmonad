@@ -12,7 +12,6 @@ import XMonad
 import XMonad.Actions.CycleWS (toggleOrView)
 import XMonad.Util.Dmenu (menuMapArgs)
 import XMonad.Util.Run qualified as Run
-import XMonad.Util.XUtils (WindowConfig (..), WindowRect (..))
 
 import User.Apps
 import User.Bookmarks
@@ -24,7 +23,6 @@ import User.Search
 import User.Session
 import User.Tasks
 import User.Terminal
-import User.Theme (fontJetBrainsMonoRegular20, primaryAccentBackground, tertiaryAccentBackground)
 import User.Tree (launchKeyTree)
 import User.Utilities
 import User.Windows
@@ -429,17 +427,8 @@ allBindings =
 -- XMonad's Keys
 --------------------------------------------------------------------------------
 
--- | The keymap, with the pop-up after a prefix in the prompts' colours.
 keyMap :: M.Map (KeyMask, KeySym) (X ())
-keyMap = toXMonadKeys popup allBindings
-  where
-    popup =
-        WindowConfig
-            { winFont = fontJetBrainsMonoRegular20
-            , winBg = primaryAccentBackground
-            , winFg = tertiaryAccentBackground
-            , winRect = CenterWindow
-            }
+keyMap = toXMonadKeys allBindings
 
 -- | A notice for keys used twice at one level, of which XMonad keeps one.
 reportDuplicateKeys :: X ()

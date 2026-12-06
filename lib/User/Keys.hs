@@ -1,7 +1,6 @@
 {- | The key tree: its type, and what's made from it. User.Bindings says which
-keys do what; this module turns that into XMonad's keys (with a pop-up of
-the next keys after a prefix), the TreeSelect menu, the key search and the
-PDF. Each key's hint ("M-A, S, U") is worked out from the keys themselves.
+keys do what; this module turns that into XMonad's keys, the TreeSelect menu,
+the key search and the PDF. Each key's hint ("M-A, S, U") is worked out from the keys themselves.
 -}
 module User.Keys (
     Binding (..),
@@ -13,9 +12,7 @@ module User.Keys (
 ) where
 
 import Data.Bits ((.&.))
-import Control.Monad (join)
 import Data.Char (toUpper)
-import Data.IORef (newIORef, readIORef, writeIORef)
 import Data.List (intercalate, isPrefixOf)
 import Data.Map qualified as M
 import Data.Maybe (fromMaybe)
@@ -24,7 +21,6 @@ import Graphics.X11.ExtraTypes.XF86
 import XMonad
 import XMonad.Actions.Submap (submap)
 import XMonad.Actions.TreeSelect qualified as TS
-import XMonad.Util.XUtils (WindowConfig, withSimpleWindow)
 
 --------------------------------------------------------------------------------
 -- The Tree
@@ -91,33 +87,14 @@ keyName k = fromMaybe (plain (keysymToString k)) (lookup k names)
 --------------------------------------------------------------------------------
 
 {- | XMonad's keymap. A section's keys are used as they are; a group's key
-opens a pop-up of its children's keys and descriptions, in the tree's order,
-with "…" after those that lead to more, and waits for the next key, as
-visualSubmap does, but with the hints' names for the keys.
+waits for one of its children's keys (submap).
 -}
-toXMonadKeys :: WindowConfig -> [Binding] -> M.Map (KeyMask, KeySym) (X ())
-toXMonadKeys wc = M.fromList . concatMap key
+toXMonadKeys :: [Binding] -> M.Map (KeyMask, KeySym) (X ())
+toXMonadKeys = M.fromList . concatMap key
   where
     key (Action m k _ a) = [((m, k), a)]
     key (Section _ cs) = concatMap key cs
-    key (Group m k _ cs) = [((m, k), menu cs)]
-
-    -- After a prefix: one line per key, then, once the pop-up is gone (so a
-    -- group's pop-up replaces it), the chosen key's action.
-    menu cs = do
-        let es = entries cs
-            width = maximum [length h | (h, _, _, _) <- es]
-            line (h, desc, _, _) = h ++ replicate (width - length h + 2) ' ' ++ desc
-        chosen <- io (newIORef (return ()))
-        withSimpleWindow wc (map line es) $
-            submap (M.fromList [(mk, io (writeIORef chosen a)) | (_, _, mk, a) <- es])
-        join (io (readIORef chosen))
-
-    -- The keys after a prefix, as (hint, description, key, action).
-    entries = concatMap entry
-    entry (Action m k desc a) = [(keyHint m k, desc, (m, k), a)]
-    entry (Section _ cs) = entries cs
-    entry (Group m k name cs) = [(keyHint m k, name ++ " …", (m, k), menu cs)]
+    key (Group m k _ cs) = [((m, k), submap (toXMonadKeys cs))]
 
 {- | Keys used twice at one level, with their hints. XMonad's keymap keeps
 only the last silently, so the start-up hook reports any.

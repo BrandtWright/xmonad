@@ -16,7 +16,6 @@
 --  * TODO: [ ] Re-theme dmenu_shot
 --  * TODO: [ ] Bind (or script) global rehash
 --  * TODO: [ ] Integrate input prompt: https://xmonad.github.io/xmonad-docs/xmonad-contrib-0.16.999/XMonad-Prompt-Input.html
---  * TODO: [ ] Checkout XMonad Actions Submap VisualSubmap
 --  * TODO: [ ] investigate lm_sensors for mars.  Fan speed.  Arch wiki.
 --
 

@@ -183,6 +183,7 @@ myServerCommands =
     , ("next-workspace", nextWorkspace)
     , ("prev-workspace", prevWorkspace)
     , ("next-layout", nextLayout)
+    , ("reset-layout", resetLayout)
     , ("toggle-fullscreen", toggleFullScreen)
     , ("close-window", closeWindow)
     ]

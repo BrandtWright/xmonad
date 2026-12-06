@@ -100,6 +100,14 @@ wsFilter = ignoringWSs [scratchpadWorkspaceTag]
 nextLayout :: X ()
 nextLayout = sendMessage NextLayout
 
+{- | The workspace's layout as it starts: the first layout, no full screen,
+with the bar and the gaps (upstream's mod-shift-space). A restart keeps each
+workspace's layout, so after a change to the layouts, this brings one up to
+date.
+-}
+resetLayout :: X ()
+resetLayout = asks (layoutHook . config) >>= setLayout
+
 {- | Full screen comes in two steps: the workspace's (FULL, inside the bar and
 the gaps), and the screen's (NBFULL, Full without borders, and no bar or
 gaps). FULL and NBFULL share one MultiToggle, so turning one on turns the

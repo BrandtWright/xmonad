@@ -157,6 +157,7 @@ allBindings =
             , Action shiftSuper xK_h "Shrink Master Pane" "MS-H" shrinkMasterPane
             , Action shiftSuper xK_l "Expand Master Pane" "MS-L" expandMasterPane
             , Action shiftSuper xK_f "True Full Screen" "MS-F" toggleTrueFullScreen
+            , Action shiftSuper xK_space "Reset Layout" "MS-Space" resetLayout
             , Action shiftSuper xK_m "Open App Menu" "MS-M" openAppMenu
             , Action shiftSuper xK_Return "Open Tmux Session" "MS-Return" openSession
             , Action shiftSuper xK_slash "Open Floating Terminal" "MS-/" launchFloatingTerm
@@ -211,6 +212,7 @@ allBindings =
         [ Action 0 xK_h "Previous Workspace" "M-W, H" prevWorkspace
         , Action 0 xK_l "Next Workspace" "M-W, L" nextWorkspace
         , Action 0 xK_space "Next Layout" "M-W, Space" nextLayout
+        , Action shiftMask xK_space "Reset Layout" "M-W, S-Space" resetLayout
         , Action 0 xK_f "Toggle Full Screen" "M-W, F" toggleFullScreen
         , Action 0 xK_u "True Full Screen" "M-W, U" toggleTrueFullScreen
         , Action shiftMask xK_f "True Full Screen" "M-W, S-F" toggleTrueFullScreen

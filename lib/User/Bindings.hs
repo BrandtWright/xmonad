@@ -191,8 +191,7 @@ allBindings =
         super
         xK_q
         "XMonad"
-        [ Action 0 xK_c "Recompile" "M-Q, C" recompileXmonad
-        , Action 0 xK_r "Restart" "M-Q, R" restartXmonad
+        [ Action 0 xK_r "Recompile and Restart" "M-Q, R" recompileAndRestartXmonad
         , Action 0 xK_k "Lock Screen" "M-Q, K" lockScreen
         , Action 0 xK_p "Restart Picom" "M-Q, P" restartPicom
         , Action shiftMask xK_q "Log Out" "M-Q, S-Q" logOut

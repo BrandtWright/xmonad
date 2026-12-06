@@ -1,9 +1,9 @@
 module User.Workspaces where
 
-import Data.Functor
+import Control.Monad (unless)
 import XMonad
 import XMonad.Actions.CycleWS
-import XMonad.Hooks.ManageDocks (ToggleStruts (..))
+import XMonad.Hooks.ManageDocks (SetStruts (..))
 import XMonad.Layout.MultiToggle
 import XMonad.Layout.MultiToggle.Instances
 import XMonad.Layout.Spacing
@@ -61,11 +61,6 @@ myWorkspaces =
     ]
 
 -- Current Layout
-currentLayout :: X String
-currentLayout =
-    gets windowset
-        Data.Functor.<&> (description . W.layout . W.workspace . W.current)
-
 myScratchpads :: [NamedScratchpad]
 myScratchpads =
     [ NS
@@ -105,16 +100,38 @@ wsFilter = ignoringWSs [scratchpadWorkspaceTag]
 nextLayout :: X ()
 nextLayout = sendMessage NextLayout
 
+{- | Full screen comes in two steps: the workspace's (FULL, inside the bar and
+the gaps), and the screen's (NBFULL, Full without borders, and no bar or
+gaps). FULL and NBFULL share one MultiToggle, so turning one on turns the
+other off. Each key sets every part, rather than flipping it, so the bar and
+the gaps can't get out of step with the layout.
+-}
 toggleFullScreen :: X ()
-toggleFullScreen = sendMessage $ Toggle FULL
+toggleFullScreen = do
+    screenFull <- isActive NBFULL
+    if screenFull
+        then setScreenFull False >> setToggle FULL True -- down a step
+        else isActive FULL >>= setToggle FULL . not
 
 toggleTrueFullScreen :: X ()
-toggleTrueFullScreen = do
-    sendMessage $ Toggle FULL -- Toggle full layout
-    sendMessage $ Toggle NOBORDERS -- Toggle borders
-    sendMessage ToggleStruts -- Toggle xmobar visibility
-    toggleScreenSpacingEnabled -- Toggle screen padding
-    toggleWindowSpacingEnabled -- Toggle window padding
+toggleTrueFullScreen = isActive NBFULL >>= setScreenFull . not
+
+setScreenFull :: Bool -> X ()
+setScreenFull on = do
+    setToggle NBFULL on
+    sendMessage $ if on then SetStruts [] [minBound ..] else SetStruts [minBound ..] []
+    setScreenSpacingEnabled (not on)
+    setWindowSpacingEnabled (not on)
+
+isActive :: (Transformer t Window) => t -> X Bool
+isActive t = do
+    ws <- gets (W.workspace . W.current . windowset)
+    (== Just True) <$> isToggleActive t ws
+
+setToggle :: (Transformer t Window) => t -> Bool -> X ()
+setToggle t on = do
+    now <- isActive t
+    unless (now == on) $ sendMessage (Toggle t)
 
 refreshWorkspace :: X ()
 refreshWorkspace = refresh

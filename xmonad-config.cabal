@@ -13,7 +13,6 @@ executable xmonad-config
     User.Dotfiles
     User.Git
     User.Hardware
-    User.Hypervisor
     User.Prompts
     User.Search
     User.Session

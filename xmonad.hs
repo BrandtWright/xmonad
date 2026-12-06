@@ -33,7 +33,6 @@ import XMonad.Hooks.InsertPosition
 import XMonad.Hooks.ManageDocks
 import XMonad.Hooks.ManageHelpers
 import XMonad.Hooks.ServerMode
-import XMonad.Hooks.StatusBar.PP (filterOutWsPP)
 import XMonad.Hooks.UrgencyHook
 import XMonad.Layout.Gaps
 import XMonad.Layout.Grid
@@ -52,9 +51,8 @@ import XMonad.Util.NamedScratchpad
 import XMonad.Util.Run
 import XMonad.Util.SpawnOnce
 
-import User.Apps
 import User.Bindings (allBindings, toXMonadKeys)
-import User.Session (lockScreen, recompileXmonad, restartXmonad)
+import User.Session (lockScreen, recompileAndRestartXmonad, recompileXmonad, restartXmonad)
 import User.Terminal
 import User.Theme
 import User.Tree (launchKeyTree)
@@ -80,7 +78,7 @@ myFocusFollowsMouse :: Bool
 myFocusFollowsMouse = False
 
 -- Bindings (default actions bound to mouse events)
-myMouseBindings (XConfig{XMonad.modMask = mod4Mask}) =
+myMouseBindings _ =
     M.fromList
         -- mod-button1, Set the window to floating mode and move by dragging
         [
@@ -123,7 +121,6 @@ layoutSpiralName = "Spiral"
 layoutGridName = "Grid"
 layoutMirrorName = "Mirror"
 layoutFullName = "Full"
-layoutTabbedName = "Tabbed"
 layoutThreeColName = "3Col"
 layoutThreeColMidName = "3ColMid"
 
@@ -147,7 +144,7 @@ myLayoutHook =
     avoidStruts $
         renamed [CutWordsLeft 1] $ -- Remove the "Spacing" word from the layout name...
             spacingRaw False (squareBorder 10) True (squareBorder 10) True $
-                mkToggle (NOBORDERS ?? FULL ?? EOT) $
+                mkToggle (NBFULL ?? FULL ?? EOT) $
                     smartBorders $
                         layoutResizableTall
                             ||| layoutMirror
@@ -160,7 +157,6 @@ myLayoutHook =
   where
     squareBorder n = Border n n n n
     layoutResizableTall = renamed [Replace layoutTallName] (ResizableTall 1 (3 / 100) (1 / 2) [])
-    layoutTall = Tall 1 (3 / 100) (1 / 2)
     layoutSpiral = renamed [Replace layoutSpiralName] $ spiral (125 % 146)
     layoutGrid = renamed [Replace layoutGridName] Grid
     layoutMirror = renamed [Replace layoutMirrorName] $ Mirror (Tall 1 (3 / 100) (3 / 5))
@@ -182,6 +178,7 @@ myServerCommands =
     [ ("lock-screen", lockScreen)
     , ("restart", restartXmonad)
     , ("recompile", recompileXmonad)
+    , ("recompile-restart", recompileAndRestartXmonad)
     , ("quit", io exitSuccess)
     , ("next-workspace", nextWorkspace)
     , ("prev-workspace", prevWorkspace)
@@ -236,34 +233,22 @@ myStartupHook = do
 myManageHook =
     insertPosition Above Newer
         <+> composeAll
-            [ className =? "MPlayer" --> doFloat
-            , className =? "Gimp" --> doFloat
+            [ className =? "Gimp" --> doFloat
             , className =? "Tk" --> doFloat
-            , className =? "mplayer2" --> doCenterFloat
             , className =? "mpv" --> doCenterFloat
             , className =? "feh" --> doCenterFloat
-            , className =? "Display.im6" --> doCenterFloat
-            , className =? "Shutter" --> doCenterFloat
             , className =? "Thunar" --> doCenterFloat
             , className =? "Nautilus" --> doCenterFloat
             , className =? "Plugin-container" --> doCenterFloat
             , className =? "Screenkey" --> doRectFloat (W.RationalRect 0.7 0.9 0.3 0.1)
-            , className =? "Websearch" --> doCenterFloat
             , className =? "XClock" --> doSideFloat NE
             , className =? "zenity" --> doCenterFloat
-            , className =? "gcr-prompter" --> doCenterFloat
             , className =? "Gcr-prompter" --> doCenterFloat
             , resource =? "desktop_window" --> doIgnore
-            , resource =? "kdesktop" --> doIgnore
-            , title =? "Speedbar" --> doCenterFloat
-            , title =? "urxvt_float" --> doSideFloat SC
             , appName =? floatingName --> doCenterFloat
             , title =? "vCoolor" --> doCenterFloat
             , title =? "Bluetooth" --> doCenterFloat
-            , stringProperty "WM_NAME" =? "LINE" --> doRectFloat (W.RationalRect 0.60 0.1 0.39 0.82)
-            , stringProperty "WM_NAME" =? "Google Keep" --> doRectFloat (W.RationalRect 0.3 0.1 0.4 0.82)
-            , stringProperty "WM_NAME" =? "tmptex.pdf - 1/1 (96 dpi)" --> doRectFloat (W.RationalRect 0.29 0.25 0.42 0.5)
-            , stringProperty "WM_NAME" =? "Figure 1" --> doCenterFloat
+            , title =? "Figure 1" --> doCenterFloat
             , isDialog --> doCenterFloat
             , isFullscreen --> doFullFloat
             ]
@@ -323,7 +308,7 @@ main = do
                     , keys = myKeys
                     , mouseBindings = myMouseBindings
                     , layoutHook = myLayoutHook
-                    , manageHook = manageDocks <+> myManageHook <+> namedScratchpadManageHook myScratchpads
+                    , manageHook = myManageHook <+> namedScratchpadManageHook myScratchpads
                     , handleEventHook = myEventHook
                     , logHook = myLogHook wsbar
                     , startupHook = myStartupHook

@@ -23,7 +23,7 @@ keymapTreeConfig =
     TS.TSConfig
         { TS.ts_hidechildren = True
         , TS.ts_background = 0xc0000000
-        , TS.ts_font = fontLiberationMonoPlRegular10
+        , TS.ts_font = fontJetBrainsMonoSize10
         , TS.ts_node = (0xff000000, 0xffa9b4c9)
         , TS.ts_nodealt = (0xff000000, 0xff8690a3)
         , TS.ts_highlight = (0xffffffff, 0xff64779c)

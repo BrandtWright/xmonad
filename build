@@ -6,15 +6,16 @@
 # `xmonad --recompile` runs this from the configuration folder, with the
 # binary's path as its argument; run by hand (./build), it writes XMonad's
 # usual binary here. Its exit status is the compilers': 0 only if both
-# succeeded. The notification is a courtesy, and never fails the build.
+# succeeded. Each program has its own folder of build files, so an
+# unchanged one isn't rebuilt. The notification is a courtesy, and never fails the build.
 set -u
 
 out=${1:-./xmonad-x86_64-linux}
-ghc -i./lib -dynamic -odir bin -hidir bin -o "$out" xmonad.hs
+ghc -i./lib -dynamic -odir bin/xmonad -hidir bin/xmonad -o "$out" xmonad.hs
 status=$?
 
 mkdir -p "$HOME/.local/bin"
-ghc -dynamic -odir bin -hidir bin -o "$HOME/.local/bin/xmonadctl" xmonadctl.hs
+ghc -dynamic -odir bin/xmonadctl -hidir bin/xmonadctl -o "$HOME/.local/bin/xmonadctl" xmonadctl.hs
 status_ctl=$?
 
 if [ "$status" -eq 0 ] && [ "$status_ctl" -eq 0 ]; then

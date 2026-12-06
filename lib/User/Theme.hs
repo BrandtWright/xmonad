@@ -4,7 +4,7 @@ module User.Theme where
 
 import Control.Exception (SomeException, try)
 import Data.Char (isSpace)
-import Data.List (find, isPrefixOf, isSuffixOf)
+import Data.List (find, isSuffixOf)
 import System.Directory (getHomeDirectory)
 import System.IO (hClose, hGetContents)
 import System.IO.Unsafe (unsafePerformIO)
@@ -95,20 +95,15 @@ xTermColor n = xColor ("color" ++ show n)
 
 -- Font
 
-fontJetBrainsMonoRegular10 :: String
-fontJetBrainsMonoRegular10 = "xft:JetBrainsMono Nerd Font Mono:regular:pixelsize=10"
-
-fontJetBrainsMonoRegular15 :: String
-fontJetBrainsMonoRegular15 = "xft:JetBrainsMono Nerd Font Mono:regular:pixelsize=15"
 
 fontJetBrainsMonoRegular20 :: String
 fontJetBrainsMonoRegular20 = "xft:JetBrainsMono Nerd Font Mono:regular:pixelsize=20"
 
-fontLiberationMonoPlRegular10 :: String
-fontLiberationMonoPlRegular10 = "xft:Liberation Mono for Powerline:size=10:antialias=true:hinting=true"
+fontJetBrainsMonoSize10 :: String
+fontJetBrainsMonoSize10 = "xft:JetBrainsMono Nerd Font Mono:size=10:antialias=true:hinting=true"
 
 fontMononokiNerdFontRegular12 :: String
-fontMononokiNerdFontRegular12 = "xft:Mononoki Nerd Font:size=12:antialias-true"
+fontMononokiNerdFontRegular12 = "xft:Mononoki Nerd Font:size=12:antialias=true"
 
 -- Accent Colors
 prefix :: String

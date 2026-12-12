@@ -112,38 +112,38 @@ spf name = xColor ("spf." ++ name)
 
 -- | Bars: xmobar, the tabs not in focus, the prompts.
 barForeground :: String
-barForeground = spf "bar.fg" "#a8948a"
+barForeground = spf "bar.fg" "#ab9383"
 
 barBackground :: String
-barBackground = spf "bar.bg" "#221c19"
+barBackground = spf "bar.bg" "#231d18"
 
 -- | The accent: the current workspace, the prompts' border.
 accentForeground :: String
-accentForeground = spf "accent.fg" "#a8948a"
+accentForeground = spf "accent.fg" "#ab9383"
 
 -- | The chosen item: the tab in focus, the prompts' highlighted entry.
 selectedItemForeground :: String
-selectedItemForeground = spf "selected_item.fg" "#221c19"
+selectedItemForeground = spf "selected_item.fg" "#e9dab6"
 
 selectedItemBackground :: String
-selectedItemBackground = spf "selected_item.bg" "#a8948a"
+selectedItemBackground = spf "selected_item.bg" "#443932"
 
 -- | What wants attention: an urgent workspace or tab.
 errorForeground :: String
-errorForeground = spf "error.fg" "#c88484"
+errorForeground = spf "error.fg" "#cb8781"
 
 -- | A workspace showing on another screen.
 successForeground :: String
-successForeground = spf "success.fg" "#7b9d80"
+successForeground = spf "success.fg" "#83b384"
 
 -- | Workspaces in the background.
 dimForeground :: String
-dimForeground = spf "dim.fg" "#756157"
+dimForeground = spf "dim.fg" "#877366"
 
 -- | The desktop behind the windows: the border of a window not in focus.
 documentBackground :: String
-documentBackground = spf "document.bg" "#1a1614"
+documentBackground = spf "document.bg" "#191410"
 
 -- | The border of the window in focus.
 focusForeground :: String
-focusForeground = spf "focus.fg" "#a38e5c"
+focusForeground = spf "focus.fg" "#9a8556"

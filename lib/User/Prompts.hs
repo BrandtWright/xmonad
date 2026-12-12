@@ -21,11 +21,11 @@ defaultPickerKeymap =
 defaultPickerConfig =
     def
         { font = fontJetBrainsMonoRegular20
-        , bgColor = primaryAccentBackground
-        , fgColor = tertiaryAccentBackground
-        , fgHLight = primaryAccentBackground
-        , bgHLight = tertiaryAccentBackground
-        , borderColor = tertiaryAccentBackground
+        , bgColor = barBackground
+        , fgColor = barForeground
+        , fgHLight = selectedItemForeground
+        , bgHLight = selectedItemBackground
+        , borderColor = accentForeground
         , promptBorderWidth = 1
         , position = CenteredAt 0.4 0.5
         , height = 30

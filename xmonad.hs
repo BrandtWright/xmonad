@@ -124,15 +124,15 @@ myTabbedConfig =
     def
         { decoWidth = 200
         , decoHeight = 25
-        , activeColor = tertiaryAccentBackground
-        , activeTextColor = tertiaryAccentForeground
-        , activeBorderColor = tertiaryAccentBackground
-        , inactiveColor = primaryAccentBackground
-        , inactiveTextColor = primaryAccentForeground
-        , inactiveBorderColor = primaryAccentBackground
-        , urgentColor = colorRed
-        , urgentTextColor = primaryAccentBackground
-        , urgentBorderColor = colorRed
+        , activeColor = selectedItemBackground
+        , activeTextColor = selectedItemForeground
+        , activeBorderColor = selectedItemBackground
+        , inactiveColor = barBackground
+        , inactiveTextColor = barForeground
+        , inactiveBorderColor = barBackground
+        , urgentColor = errorForeground
+        , urgentTextColor = barBackground
+        , urgentBorderColor = errorForeground
         , fontName = fontMononokiNerdFontRegular12
         }
 
@@ -251,7 +251,7 @@ myStatusBar =
         (pure (filterOutWsPP [scratchpadWorkspaceTag] myPP))
 
 myLayoutPrinter :: String -> String
-myLayoutPrinter layout = xmobarColor primaryAccentForeground primaryAccentBackground icon
+myLayoutPrinter layout = xmobarColor barForeground barBackground icon
   where
     icon = " <icon=" ++ iconName ++ ".xbm/>"
     iconName
@@ -267,12 +267,12 @@ myLayoutPrinter layout = xmobarColor primaryAccentForeground primaryAccentBackgr
 myPP =
     xmobarPP
         { ppOrder = order
-        , ppCurrent = xmobarColor primaryAccentForeground primaryAccentBackground . const "●"
-        , ppUrgent = xmobarColor colorRed primaryAccentBackground . const "●"
-        , ppVisible = xmobarColor colorGreen primaryAccentBackground . const "⦿"
-        , ppHidden = xmobarColor colorBrightBlack primaryAccentBackground . const "●"
-        , ppHiddenNoWindows = xmobarColor colorBrightBlack primaryAccentBackground . const "○"
-        , ppTitle = xmobarColor primaryAccentForeground primaryAccentBackground . pad . shorten 50
+        , ppCurrent = xmobarColor accentForeground barBackground . const "●"
+        , ppUrgent = xmobarColor errorForeground barBackground . const "●"
+        , ppVisible = xmobarColor successForeground barBackground . const "⦿"
+        , ppHidden = xmobarColor dimForeground barBackground . const "●"
+        , ppHiddenNoWindows = xmobarColor dimForeground barBackground . const "○"
+        , ppTitle = xmobarColor barForeground barBackground . pad . shorten 50
         , ppWsSep = " "
         , ppSep = "   "
         , ppLayout = myLayoutPrinter
@@ -282,7 +282,7 @@ myPP =
     -- The layout, the workspaces, the workspace's name, then the title.
     order (ws : l : t : extras) = [l, ws] ++ extras ++ [t]
     order other = other
-    lWorkspaceName = xmobarColorL primaryAccentForeground primaryAccentBackground . padL . padL $ logCurrent
+    lWorkspaceName = xmobarColorL barForeground barBackground . padL . padL $ logCurrent
 
 -- XMonad.EntryPoint
 
@@ -297,8 +297,8 @@ main =
                     , borderWidth = myBorderWidth
                     , modMask = mod4Mask
                     , workspaces = myWorkspaces
-                    , normalBorderColor = colorBlack
-                    , focusedBorderColor = colorGold
+                    , normalBorderColor = documentBackground
+                    , focusedBorderColor = focusForeground
                     , keys = myKeys
                     , mouseBindings = myMouseBindings
                     , layoutHook = myLayoutHook

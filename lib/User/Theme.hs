@@ -89,10 +89,6 @@ xColor key fallback = maybe fallback extractValue (find matchLine xresourcesCach
          in trim afterColon
     trim s = dropWhile isSpace $ reverse $ dropWhile isSpace $ reverse s
 
--- | Look up a standard terminal color (color0-color15) from Xresources.
-xTermColor :: Int -> String -> String
-xTermColor n = xColor ("color" ++ show n)
-
 -- Font
 
 
@@ -105,41 +101,49 @@ fontJetBrainsMonoSize10 = "xft:JetBrainsMono Nerd Font Mono:size=10:antialias=tr
 fontMononokiNerdFontRegular12 :: String
 fontMononokiNerdFontRegular12 = "xft:Mononoki Nerd Font:size=12:antialias=true"
 
--- Accent Colors
-prefix :: String
-prefix = "screen_glasses.ui."
+-- Theme Colors
+--
+-- The theme's concepts, from ~/.Xresources: spf.<concept>.fg and .bg, named
+-- for what a colour is for, not what it looks like. Each falls back to the
+-- colour it has in the theme today.
 
-primaryAccentForeground :: String
-primaryAccentForeground = xColor (prefix ++ "primary_accent_foreground") "#a8948a"
+spf :: String -> String -> String
+spf name = xColor ("spf." ++ name)
 
-primaryAccentBackground :: String
-primaryAccentBackground = xColor (prefix ++ "primary_accent_background") "#221c19"
+-- | Bars: xmobar, the tabs not in focus, the prompts.
+barForeground :: String
+barForeground = spf "bar.fg" "#a8948a"
 
-secondaryAccentForeground :: String
-secondaryAccentForeground = xColor (prefix ++ "secondary_accent_foreground") "#a49085"
+barBackground :: String
+barBackground = spf "bar.bg" "#221c19"
 
-secondaryAccentBackground :: String
-secondaryAccentBackground = xColor (prefix ++ "secondary_accent_background") "#4d4136"
+-- | The accent: the current workspace, the prompts' border.
+accentForeground :: String
+accentForeground = spf "accent.fg" "#a8948a"
 
-tertiaryAccentForeground :: String
-tertiaryAccentForeground = xColor (prefix ++ "tertiary_accent_foreground") "#2c2826"
+-- | The chosen item: the tab in focus, the prompts' highlighted entry.
+selectedItemForeground :: String
+selectedItemForeground = spf "selected_item.fg" "#221c19"
 
-tertiaryAccentBackground :: String
-tertiaryAccentBackground = xColor (prefix ++ "tertiary_accent_background") "#a49085"
+selectedItemBackground :: String
+selectedItemBackground = spf "selected_item.bg" "#a8948a"
 
--- Terminal Colors
+-- | What wants attention: an urgent workspace or tab.
+errorForeground :: String
+errorForeground = spf "error.fg" "#c88484"
 
-colorBlack :: String
-colorBlack = xTermColor 0 "#171717"
+-- | A workspace showing on another screen.
+successForeground :: String
+successForeground = spf "success.fg" "#7b9d80"
 
-colorBrightBlack :: String
-colorBrightBlack = xTermColor 8 "#636363"
+-- | Workspaces in the background.
+dimForeground :: String
+dimForeground = spf "dim.fg" "#756157"
 
-colorRed :: String
-colorRed = xTermColor 1 "#c88484"
+-- | The desktop behind the windows: the border of a window not in focus.
+documentBackground :: String
+documentBackground = spf "document.bg" "#1a1614"
 
-colorGreen :: String
-colorGreen = xTermColor 2 "#7b9d80"
-
-colorGold :: String
-colorGold = "#a38e5c"
+-- | The border of the window in focus.
+focusForeground :: String
+focusForeground = spf "focus.fg" "#a38e5c"

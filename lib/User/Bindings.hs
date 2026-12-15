@@ -140,6 +140,7 @@ allBindings =
         "XMonad"
         [ Action 0 xK_r "Recompile and Restart" recompileAndRestartXmonad
         , Action 0 xK_k "Lock Screen" lockScreen
+        , Action 0 xK_n "Toggle Presenting" togglePresenting
         , Action 0 xK_p "Restart Picom" restartPicom
         , Action shiftMask xK_q "Log Out" logOut
         , Group

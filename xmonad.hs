@@ -23,7 +23,6 @@
 
 import Data.Map qualified as M
 import Data.Monoid
-import Data.Ratio
 import System.Exit (exitSuccess)
 import XMonad
 import XMonad.Hooks.StatusBar
@@ -34,23 +33,13 @@ import XMonad.Hooks.ManageDocks
 import XMonad.Hooks.ManageHelpers
 import XMonad.Hooks.ServerMode
 import XMonad.Hooks.UrgencyHook
-import XMonad.Layout.Gaps
-import XMonad.Layout.Grid
-import XMonad.Layout.MultiToggle
-import XMonad.Layout.MultiToggle.Instances
-import XMonad.Layout.NoBorders
-import XMonad.Layout.Renamed
-import XMonad.Layout.ResizableTile
-import XMonad.Layout.Spacing
-import XMonad.Layout.Spiral
-import XMonad.Layout.Tabbed
-import XMonad.Layout.ThreeColumns
 import XMonad.StackSet qualified as W
 import XMonad.Util.Loggers
 import XMonad.Util.NamedScratchpad
 import XMonad.Util.SpawnOnce
 
 import User.Bindings (keyMap, reportDuplicateKeys)
+import User.Layouts (layoutIcon, layouts)
 import User.Session (lockScreen, recompileAndRestartXmonad, recompileXmonad, restartXmonad)
 import User.Terminal
 import User.Theme
@@ -90,76 +79,6 @@ myMouseBindings _ =
             )
             -- you may also bind events to the mouse scroll wheel (button4 and button5)
         ]
-
---------------------------------------------------------------------------------
--- Layouts
---------------------------------------------------------------------------------
--- You can specify and transform your layouts by modifying these values.
--- If you change layout bindings be sure to use 'mod-shift-space' after
--- restarting (with 'mod-q') to reset your layout state to the new
--- defaults, as xmonad preserves your old layout settings by default.
---
---    NOTE:
---
---   XMonad.Hooks.EwmhDesktops users must remove the obsolete
---   ewmhDesktopsLayout modifier from layoutHook. It no longer exists.
---   Instead use the 'ewmh' function from that module to modify your
---   defaultConfig as a whole. (See also logHook, handleEventHook, and
---   startupHook ewmh notes.)
---
--- The available layouts.  Note that each layout is separated by |||,
--- which denotes layout choice.
---
---------------------------------------------------------------------------------
-
-layoutTallName = "Tall"
-layoutSpiralName = "Spiral"
-layoutGridName = "Grid"
-layoutMirrorName = "Mirror"
-layoutFullName = "Full"
-layoutThreeColName = "3Col"
-layoutThreeColMidName = "3ColMid"
-
-myTabbedConfig =
-    def
-        { decoWidth = 200
-        , decoHeight = 25
-        , activeColor = selectedItemBackground
-        , activeTextColor = selectedItemForeground
-        , activeBorderColor = selectedItemBackground
-        , inactiveColor = barBackground
-        , inactiveTextColor = barForeground
-        , inactiveBorderColor = barBackground
-        , urgentColor = errorForeground
-        , urgentTextColor = barBackground
-        , urgentBorderColor = errorForeground
-        , fontName = fontMononokiNerdFontRegular12
-        }
-
-myLayoutHook =
-    avoidStruts $
-        renamed [CutWordsLeft 1] $ -- Remove the "Spacing" word from the layout name...
-            spacingRaw False (squareBorder 10) True (squareBorder 10) True $
-                mkToggle (NBFULL ?? FULL ?? EOT) $
-                    smartBorders $
-                        layoutResizableTall
-                            ||| layoutMirror
-                            ||| layoutSpiral
-                            ||| layoutGrid
-                            ||| layoutFull
-                            ||| layoutTabbed
-                            ||| layoutThreeCol
-                            ||| layoutThreeColMid
-  where
-    squareBorder n = Border n n n n
-    layoutResizableTall = renamed [Replace layoutTallName] (ResizableTall 1 (3 / 100) (1 / 2) [])
-    layoutSpiral = renamed [Replace layoutSpiralName] $ spiral (125 % 146)
-    layoutGrid = renamed [Replace layoutGridName] Grid
-    layoutMirror = renamed [Replace layoutMirrorName] $ Mirror (Tall 1 (3 / 100) (3 / 5))
-    layoutFull = renamed [Replace layoutFullName] $ noBorders Full
-    layoutTabbed = gaps [(L, 10), (R, 10), (D, 5)] $ tabbedBottom shrinkText myTabbedConfig
-    layoutThreeCol = renamed [Replace layoutThreeColName] (ThreeCol 1 (3 / 100) (3 / 7))
-    layoutThreeColMid = renamed [Replace layoutThreeColMidName] (ThreeColMid 1 (3 / 100) (3 / 7))
 
 --------------------------------------------------------------------------------
 -- Events
@@ -249,20 +168,6 @@ myStatusBar =
         "xmobar $HOME/.config/xmobar/xmobarrc"
         (pure (filterOutWsPP [scratchpadWorkspaceTag] myPP))
 
-myLayoutPrinter :: String -> String
-myLayoutPrinter layout = xmobarColor barForeground barBackground icon
-  where
-    icon = " <icon=" ++ iconName ++ ".xbm/>"
-    iconName
-        | layout == layoutTallName = "tall"
-        | layout == layoutSpiralName = "spiral"
-        | layout == layoutGridName = "grid"
-        | layout == layoutMirrorName = "mirror"
-        | layout == layoutFullName = "full"
-        | layout == layoutThreeColName = "col"
-        | layout == layoutThreeColMidName = "mid"
-        | otherwise = "tabbed"
-
 myPP =
     xmobarPP
         { ppOrder = order
@@ -274,7 +179,7 @@ myPP =
         , ppTitle = xmobarColor barForeground barBackground . pad . shorten 50
         , ppWsSep = " "
         , ppSep = "   "
-        , ppLayout = myLayoutPrinter
+        , ppLayout = xmobarColor barForeground barBackground . (" " ++) . layoutIcon
         , ppExtras = [lWorkspaceName]
         }
   where
@@ -300,7 +205,7 @@ main =
                     , focusedBorderColor = focusForeground
                     , keys = myKeys
                     , mouseBindings = myMouseBindings
-                    , layoutHook = myLayoutHook
+                    , layoutHook = layouts
                     , manageHook = myManageHook <+> namedScratchpadManageHook myScratchpads
                     , handleEventHook = myEventHook
                     , startupHook = myStartupHook

@@ -34,29 +34,24 @@ keymapTreeConfig =
         , TS.ts_originX = 0
         , TS.ts_originY = 0
         , TS.ts_indent = 80
-        , TS.ts_navigate = keymapTreeNavigation
+        , TS.ts_navigate = navigation
         }
   where
     solid = argb 0xff
-
---------------------------------------------------------------------------------
--- TreeSelect Navigation
---------------------------------------------------------------------------------
-
-keymapTreeNavigation =
-    M.fromList
-        [ ((0, xK_Escape), TS.cancel)
-        , ((0, xK_Return), TS.select)
-        , ((0, xK_space), TS.select)
-        , ((0, xK_Up), TS.movePrev)
-        , ((0, xK_Down), TS.moveNext)
-        , ((0, xK_Left), TS.moveParent)
-        , ((0, xK_Right), TS.moveChild)
-        , ((0, xK_k), TS.movePrev)
-        , ((0, xK_j), TS.moveNext)
-        , ((0, xK_h), TS.moveParent)
-        , ((0, xK_l), TS.moveChild)
-        , ((0, xK_o), TS.moveHistBack)
-        , ((0, xK_i), TS.moveHistForward)
-        , ((controlMask, xK_bracketleft), TS.cancel)
-        ]
+    navigation =
+        M.fromList
+            [ ((0, xK_Escape), TS.cancel)
+            , ((0, xK_Return), TS.select)
+            , ((0, xK_space), TS.select)
+            , ((0, xK_Up), TS.movePrev)
+            , ((0, xK_Down), TS.moveNext)
+            , ((0, xK_Left), TS.moveParent)
+            , ((0, xK_Right), TS.moveChild)
+            , ((0, xK_k), TS.movePrev)
+            , ((0, xK_j), TS.moveNext)
+            , ((0, xK_h), TS.moveParent)
+            , ((0, xK_l), TS.moveChild)
+            , ((0, xK_o), TS.moveHistBack)
+            , ((0, xK_i), TS.moveHistForward)
+            , ((controlMask, xK_bracketleft), TS.cancel)
+            ]

@@ -151,7 +151,7 @@ allBindings =
             , Action 0 xK_s "Search Key Binds" searchKeyBinds
             ]
         ]
-    , -- Workspace Commands (M-w and M-i prefixes)
+    , -- Workspace Commands (M-w prefix)
       Group
         super
         xK_w

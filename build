@@ -11,11 +11,11 @@
 set -u
 
 out=${1:-./xmonad-x86_64-linux}
-ghc -i./lib -dynamic -odir bin/xmonad -hidir bin/xmonad -o "$out" xmonad.hs
+ghc -Wall -i./lib -dynamic -odir bin/xmonad -hidir bin/xmonad -o "$out" xmonad.hs
 status=$?
 
 mkdir -p "$HOME/.local/bin"
-ghc -dynamic -odir bin/xmonadctl -hidir bin/xmonadctl -o "$HOME/.local/bin/xmonadctl" xmonadctl.hs
+ghc -Wall -dynamic -odir bin/xmonadctl -hidir bin/xmonadctl -o "$HOME/.local/bin/xmonadctl" xmonadctl.hs
 status_ctl=$?
 
 if [ "$status" -eq 0 ] && [ "$status_ctl" -eq 0 ]; then

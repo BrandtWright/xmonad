@@ -36,8 +36,7 @@ executable xmonad-config
     , xmonad-contrib
 
   default-language:   GHC2021
-  default-extensions: ImportQualifiedPost
-  ghc-options:        -dynamic
+  ghc-options:        -Wall -dynamic
 
 executable xmonadctl
   main-is:          xmonadctl.hs
@@ -46,4 +45,4 @@ executable xmonadctl
     , X11
 
   default-language: GHC2021
-  ghc-options:      -dynamic
+  ghc-options:      -Wall -dynamic

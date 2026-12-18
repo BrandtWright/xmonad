@@ -11,15 +11,6 @@
 --  by Brandt Wright
 --
 --------------------------------------------------------------------------------
---  * TODO: [ ] Add bradt@github/dmenu to ansible
---  * TODO: [ ] Add additional wikis and search engines to search submap
---  * TODO: [ ] Re-theme dmenu_shot
---  * TODO: [ ] Bind (or script) global rehash
---  * TODO: [ ] Integrate input prompt: https://xmonad.github.io/xmonad-docs/xmonad-contrib-0.16.999/XMonad-Prompt-Input.html
---  * TODO: [ ] investigate lm_sensors for mars.  Fan speed.  Arch wiki.
---
-
--- XMonad.Imports
 
 import Data.Map qualified as M
 import Data.Monoid
@@ -53,6 +44,7 @@ import User.Workspaces
 myKeys :: XConfig l -> M.Map (KeyMask, KeySym) (X ())
 myKeys _ = keyMap
 
+myBorderWidth :: Dimension
 myBorderWidth = 1
 
 -------------------------------------------------------------------------------
@@ -62,22 +54,13 @@ myBorderWidth = 1
 myFocusFollowsMouse :: Bool
 myFocusFollowsMouse = False
 
--- Bindings (default actions bound to mouse events)
+-- | Super with a button, on any window: each also makes it the master.
+myMouseBindings :: XConfig l -> M.Map (KeyMask, Button) (Window -> X ())
 myMouseBindings _ =
     M.fromList
-        -- mod-button1, Set the window to floating mode and move by dragging
-        [
-            ( (mod4Mask, button1)
-            , \w -> focus w >> mouseMoveWindow w >> windows W.shiftMaster
-            )
-        , -- mod-button2, Raise the window to the top of the stack
-          ((mod4Mask, button2), \w -> focus w >> windows W.shiftMaster)
-        , -- mod-button3, Set the window to floating mode and resize by dragging
-
-            ( (mod4Mask, button3)
-            , \w -> focus w >> mouseResizeWindow w >> windows W.shiftMaster
-            )
-            -- you may also bind events to the mouse scroll wheel (button4 and button5)
+        [ ((mod4Mask, button1), \w -> focus w >> mouseMoveWindow w >> windows W.shiftMaster) -- float, and drag to move
+        , ((mod4Mask, button2), \w -> focus w >> windows W.shiftMaster)
+        , ((mod4Mask, button3), \w -> focus w >> mouseResizeWindow w >> windows W.shiftMaster) -- float, and drag to resize
         ]
 
 --------------------------------------------------------------------------------
@@ -109,10 +92,10 @@ myEventHook = serverModeEventHookCmd' $ return myServerCommands
 --------------------------------------------------------------------------------
 -- Startup
 --------------------------------------------------------------------------------
--- Perform an arbitrary action each time xmonad starts or is restarted
--- with mod-q.  Used by, e.g., XMonad.Layout.PerWorkspace to initialize
--- per-workspace layout choices. By default, do nothing.
+-- Run each time XMonad starts, a restart too; spawnOnce's only at login.
 --------------------------------------------------------------------------------
+
+myStartupHook :: X ()
 myStartupHook = do
     reportDuplicateKeys
     spawnOnce "picom -b"
@@ -120,17 +103,12 @@ myStartupHook = do
 --------------------------------------------------------------------------------
 -- Windows
 --------------------------------------------------------------------------------
--- Execute arbitrary actions and WindowSet manipulations when managing
--- a new window. You can use this to, for example, always float a
--- particular program, or have a client always appear on a particular
--- workspace.
---
--- To find the property name associated with a program, use:
--- `xprop | grep WM_CLASS` and click on the client you're interested in.
---
--- To match on the WM_NAME, you can use 'title' in the same way that
--- 'className' and 'resource' are used below.
+-- Where a new window goes: which ones float, and where. To find a window's
+-- className and appName (the second and the first of its WM_CLASS), run this
+-- and click on the window: xprop WM_CLASS
 --------------------------------------------------------------------------------
+
+myManageHook :: ManageHook
 myManageHook =
     insertPosition Above Newer
         <+> composeAll
@@ -168,6 +146,7 @@ myStatusBar =
         "xmobar $HOME/.config/xmobar/xmobarrc"
         (pure (filterOutWsPP [scratchpadWorkspaceTag] myPP))
 
+myPP :: PP
 myPP =
     xmobarPP
         { ppOrder = order

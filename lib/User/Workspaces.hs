@@ -15,7 +15,7 @@ import User.Terminal (popupName, terminalName)
 -- Workspace Names
 wsSystem, wsWeb, wsAi, wsOffice, wsPhone :: String
 wsNews, wsRss, wsSocial, wsGraphics :: String
-wsVideo, wsMusic, wsWork, wsMisc :: String
+wsVideo, wsMusic, wsFinance, wsWork, wsMisc :: String
 -- Main
 wsSystem = "System"
 wsWeb = "Web"

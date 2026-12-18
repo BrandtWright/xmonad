@@ -27,7 +27,6 @@ searchTldr = safeSpawn "tldr-open"
 -- Notes
 
 findNote :: X ()
--- findNote = launchFloatingTUI "slip -f" "100x40"
 findNote = launchFloatingTUI "sh -c 'cd ~/data/base/slipbox && slip -f'" "100x40"
 
 createNote :: X ()

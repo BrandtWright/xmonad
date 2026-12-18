@@ -7,6 +7,7 @@ import XMonad.Prompt.FuzzyMatch
 
 import User.Theme
 
+defaultPickerKeymap :: M.Map (KeyMask, KeySym) (XP ())
 defaultPickerKeymap =
     M.union emacsLikeXPKeymap $
         M.fromList
@@ -18,6 +19,7 @@ defaultPickerKeymap =
             , ((mod4Mask, xK_f), moveWord Next)
             ]
 
+defaultPickerConfig :: XPConfig
 defaultPickerConfig =
     def
         { font = fontJetBrainsMonoRegular20

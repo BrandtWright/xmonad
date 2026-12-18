@@ -30,7 +30,6 @@ executable xmonad-config
     , base
     , containers
     , directory
-    , process
     , X11
     , xmonad
     , xmonad-contrib

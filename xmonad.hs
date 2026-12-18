@@ -188,8 +188,15 @@ myPP =
     order other = other
     lWorkspaceName = xmobarColorL barForeground barBackground . padL . padL $ logCurrent
 
--- XMonad.EntryPoint
+{- | Without 'ewmhFullscreen', on purpose: it would let a program's own full
+screen cover the whole screen at once. Instead, full screen comes in layers:
 
+1. the program's own (a browser's F11): it fills its tile;
+2. Super+F: the tile fills the screen, inside the bar and the gaps;
+3. Super+Shift+F, or Super+W U: it covers everything.
+
+See 'toggleFullScreen' for the last two.
+-}
 main :: IO ()
 main =
     xmonad $

@@ -1,4 +1,11 @@
-module User.Session where
+module User.Session (
+    recompileXmonad,
+    restartXmonad,
+    recompileAndRestartXmonad,
+    logOut,
+    lockScreen,
+    restartPicom,
+) where
 
 import Data.Map qualified as M
 import Data.Maybe (fromMaybe)

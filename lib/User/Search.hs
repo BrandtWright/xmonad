@@ -1,4 +1,14 @@
-module User.Search where
+module User.Search (
+    findPassword,
+    findUserName,
+    findManPage,
+    findCommand,
+    searchTldr,
+    findNote,
+    createNote,
+    fzfEmojis,
+    dmenuEmojis,
+) where
 
 import XMonad
 

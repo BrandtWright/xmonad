@@ -1,4 +1,7 @@
-module User.Bookmarks where
+module User.Bookmarks (
+    openWebBookmark,
+    createWebBookmark,
+) where
 
 import XMonad
 

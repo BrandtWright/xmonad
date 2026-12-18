@@ -1,4 +1,30 @@
-module User.Workspaces where
+module User.Workspaces (
+    workspaceKeys,
+    myWorkspaces,
+    myScratchpads,
+    prevWorkspace,
+    nextWorkspace,
+    wsFilter,
+    nextLayout,
+    resetLayout,
+    toggleFullScreen,
+    toggleTrueFullScreen,
+    refreshWorkspace,
+    incrementWindowSpacing,
+    decrementWindowSpacing,
+    incrementScreenSpacing,
+    decrementScreenSpacing,
+    moveToNextEmptyWorkspace,
+    pullWindowToWorkspace,
+    pushWindowToWorkspace,
+    shrinkMasterPane,
+    expandMasterPane,
+    incrementMasterPane,
+    decrementMasterPane,
+    scratchPadHtop,
+    scratchPadBtop,
+    scratchPadTerminal,
+) where
 
 import Control.Monad (unless)
 import XMonad

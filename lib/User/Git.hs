@@ -1,4 +1,8 @@
-module User.Git where
+module User.Git (
+    findRepoAndTig,
+    findRepoAndOpenInConsole,
+    dmenuTig,
+) where
 
 import XMonad
 

@@ -1,4 +1,24 @@
-module User.Hardware where
+module User.Hardware (
+    openAppMenu,
+    toggleTouchPad,
+    toggleVpn,
+    joinWifi,
+    increaseVolume,
+    decreaseVolume,
+    toggleVolume,
+    increaseMicrophone,
+    decreaseMicrophone,
+    toggleMicrophone,
+    selectMicrophone,
+    openAlsaCaptureMixer,
+    playPause,
+    nextTrack,
+    previousTrack,
+    selectPulseAudioSink,
+    openAlsaMixer,
+    increaseBrightness,
+    decreaseBrightness,
+) where
 
 import XMonad
 

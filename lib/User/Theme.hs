@@ -1,4 +1,19 @@
-module User.Theme where
+module User.Theme (
+    fontJetBrainsMonoRegular20,
+    fontJetBrainsMonoSize10,
+    fontMononokiNerdFontRegular12,
+    barForeground,
+    barBackground,
+    accentForeground,
+    selectedItemForeground,
+    selectedItemBackground,
+    errorForeground,
+    successForeground,
+    dimForeground,
+    documentBackground,
+    focusForeground,
+    argb,
+) where
 
 import Control.Exception (IOException, evaluate, try)
 import Data.Char (isSpace)

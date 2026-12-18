@@ -1,4 +1,8 @@
-module User.Dotfiles where
+module User.Dotfiles (
+    stageDotfiles,
+    editDotfiles,
+    editScripts,
+) where
 
 import XMonad
 

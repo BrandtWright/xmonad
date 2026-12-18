@@ -1,4 +1,6 @@
-module User.Tasks where
+module User.Tasks (
+    showTasks,
+) where
 
 import XMonad
 

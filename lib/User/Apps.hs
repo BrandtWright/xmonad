@@ -1,4 +1,33 @@
-module User.Apps where
+module User.Apps (
+    dmenuRun,
+    openScratchPad,
+    openWorkScratchPad,
+    openSession,
+    openTmux,
+    openNcmpcpp,
+    openNautilus,
+    openThunar,
+    openPcmanfm,
+    openRanger,
+    openVifm,
+    openFileRoller,
+    openLoCalc,
+    openLoWriter,
+    openLoBase,
+    openLoImpress,
+    openLoDraw,
+    openBrowser,
+    openVivaldi,
+    openLuakit,
+    openArchWiki,
+    openBlender,
+    openGimp,
+    openGlances,
+    openHtop,
+    openBtop,
+    openPersonalWiki,
+    openZathura,
+) where
 
 import XMonad
 

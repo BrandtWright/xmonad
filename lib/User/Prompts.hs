@@ -1,4 +1,6 @@
-module User.Prompts where
+module User.Prompts (
+    defaultPickerConfig,
+) where
 
 import Data.Map qualified as M
 import XMonad

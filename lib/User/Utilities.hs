@@ -1,4 +1,13 @@
-module User.Utilities where
+module User.Utilities (
+    dictLookup,
+    thesaurusLookup,
+    quickCalculator,
+    openQalculate,
+    takeScreenshot,
+    closeNotification,
+    lastNotification,
+    togglePresenting,
+) where
 
 import XMonad
 

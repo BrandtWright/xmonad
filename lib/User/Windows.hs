@@ -1,4 +1,24 @@
-module User.Windows where
+module User.Windows (
+    focusNextWindow,
+    focusPrevWindow,
+    focusUrgentWindow,
+    gotoWindow,
+    bringWindow,
+    sendWindow,
+    closeWindow,
+    pushWindowToTilingMode,
+    swapWindowUp,
+    swapWindowDown,
+    windowToNextWorkspace,
+    windowToPrevWorkspace,
+    windowToMasterPane,
+    rotateWindowsDown,
+    rotateWindowsUp,
+    shrinkWindow,
+    expandWindow,
+    copyWindowToAllWorkspaces,
+    killOtherWindowCopies,
+) where
 
 import XMonad
 import XMonad.Actions.CopyWindow

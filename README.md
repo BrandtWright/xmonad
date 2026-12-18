@@ -31,4 +31,7 @@ chosen by name in `xmonad.hs`.
 
 ## Licence
 
-MIT: see `LICENSE`.
+MIT: see `LICENSE`. `xmonadctl.hs` is from [xmonad-contrib], under its BSD
+licence: see `LICENSE.xmonad-contrib`.
+
+[xmonad-contrib]: https://github.com/xmonad/xmonad-contrib

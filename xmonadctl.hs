@@ -1,6 +1,16 @@
+-- Sends commands to a running XMonad: the client for XMonad.Hooks.ServerMode.
+--
+-- From xmonad-contrib 0.18.1's scripts/xmonadctl.hs; here an unknown option
+-- also ends with a failure status.
+--
+-- Copyright: (c) Peter Olson 2013 and Andrea Rossato and David Roundy 2007
+-- License: BSD-style (see LICENSE.xmonad-contrib)
+
+import Control.Monad
 import Graphics.X11.Xlib
 import Graphics.X11.Xlib.Extras
 import System.Environment
+import System.Exit (exitFailure)
 import System.IO
 
 main :: IO ()
@@ -15,7 +25,7 @@ parse input addr args = case args of
         ("-h":_) -> showHelp
         ("--help":_) -> showHelp
         ("-?":_) -> showHelp
-        (a@('-':_):_) -> hPutStrLn stderr ("Unknown option " ++ a)
+        (a@('-':_):_) -> hPutStrLn stderr ("Unknown option " ++ a) >> exitFailure
 
         (x:xs) -> sendCommand addr x >> parse False addr xs
         [] | input -> repl addr
@@ -24,14 +34,13 @@ parse input addr args = case args of
 
 repl :: String -> IO ()
 repl addr = do e <- isEOF
-               case e of
-                True -> return ()
-                False -> do l <- getLine
-                            sendCommand addr l
-                            repl addr
+               unless e $ do
+                 l <- getLine
+                 sendCommand addr l
+                 repl addr
 
 sendAll :: String -> [String] -> IO ()
-sendAll addr ss = foldr (\a b -> sendCommand addr a >> b) (return ()) ss
+sendAll addr = foldr (\a b -> sendCommand addr a >> b) (return ())
 
 sendCommand :: String -> String -> IO ()
 sendCommand addr s = do
@@ -41,11 +50,24 @@ sendCommand addr s = do
   m <- internAtom d s False
   allocaXEvent $ \e -> do
                   setEventType e clientMessage
-                  setClientMessageEvent e rw a 32 m currentTime
+                  setClientMessageEvent e rw a 32 m 0
                   sendEvent d rw False structureNotifyMask e
                   sync d False
 
 showHelp :: IO ()
-showHelp = do pn <- getProgName
-              putStrLn ("Send commands to a running instance of xmonad. xmonad.hs must be configured with XMonad.Hooks.ServerMode to work.\n-a atomname can be used at any point in the command line arguments to change which atom it is sending on.\nIf sent with no arguments or only -a atom arguments, it will read commands from stdin.\nEx:\n" ++ pn ++ " cmd1 cmd2\n" ++ pn ++ " -a XMONAD_COMMAND cmd1 cmd2 cmd3 -a XMONAD_PRINT hello world\n" ++ pn ++ " -a XMONAD_PRINT # will read data from stdin.\nThe atom defaults to XMONAD_COMMAND.")
-
+showHelp = do
+    pn <- getProgName
+    mapM_ putStrLn
+        [ "Send commands to a running instance of xmonad."
+        , "(xmonad.hs must be configured with XMonad.Hooks.ServerMode to work.)"
+        , ""
+        , "-a atomname can be used at any point in the command line arguments to"
+        , "change which atom it is sending on. The atom defaults to XMONAD_COMMAND."
+        , ""
+        , "If sent with no arguments or only -a atom arguments, it will read commands from stdin."
+        , ""
+        , "Ex:"
+        , pn ++ " cmd1 cmd2"
+        , pn ++ " -a XMONAD_COMMAND cmd1 cmd2 cmd3 -a XMONAD_PRINT hello world"
+        , pn ++ " -a XMONAD_PRINT # will read data from stdin."
+        ]

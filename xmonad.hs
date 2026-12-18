@@ -196,8 +196,7 @@ myEventHook = serverModeEventHookCmd' $ return myServerCommands
 --------------------------------------------------------------------------------
 myStartupHook = do
     reportDuplicateKeys
-    spawnOnce "picom -bc"
-    spawnOnce "xrdb -merge $HOME/.Xresources"
+    spawnOnce "picom -b"
 
 --------------------------------------------------------------------------------
 -- Windows

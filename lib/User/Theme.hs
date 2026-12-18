@@ -3,6 +3,8 @@ module User.Theme where
 import Control.Exception (IOException, evaluate, try)
 import Data.Char (isSpace)
 import Data.List (find, isSuffixOf)
+import Data.Word (Word64)
+import Numeric (readHex)
 import System.Directory (getHomeDirectory)
 import System.IO.Unsafe (unsafePerformIO)
 
@@ -97,3 +99,15 @@ documentBackground = spf "document.bg" "#191410"
 -- | The border of the window in focus.
 focusForeground :: String
 focusForeground = spf "focus.fg" "#9a8556"
+
+-- Colours as Numbers
+
+{- | A "#rrggbb" colour as the number TreeSelect takes, 0xAARRGGBB, with the
+given opacity: 0x00 is clear, 0xff solid. Anything else is black.
+-}
+argb :: Word64 -> String -> Word64
+argb opacity colour = opacity * 0x1000000 + rgb
+  where
+    rgb = case colour of
+        '#' : digits | length digits == 6, [(n, "")] <- readHex digits -> n
+        _ -> 0

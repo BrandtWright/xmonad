@@ -23,12 +23,12 @@ keymapTreeConfig :: TS.TSConfig (X ())
 keymapTreeConfig =
     TS.TSConfig
         { TS.ts_hidechildren = True
-        , TS.ts_background = 0xc0000000
+        , TS.ts_background = argb 0xc0 documentBackground
         , TS.ts_font = fontJetBrainsMonoSize10
-        , TS.ts_node = (0xff000000, 0xffa9b4c9)
-        , TS.ts_nodealt = (0xff000000, 0xff8690a3)
-        , TS.ts_highlight = (0xffffffff, 0xff64779c)
-        , TS.ts_extra = 0xffa9b4c9
+        , TS.ts_node = (solid barForeground, solid barBackground)
+        , TS.ts_nodealt = (solid barForeground, solid documentBackground)
+        , TS.ts_highlight = (solid selectedItemForeground, solid selectedItemBackground)
+        , TS.ts_extra = solid barForeground
         , TS.ts_node_width = 260
         , TS.ts_node_height = 24
         , TS.ts_originX = 0
@@ -36,6 +36,8 @@ keymapTreeConfig =
         , TS.ts_indent = 80
         , TS.ts_navigate = keymapTreeNavigation
         }
+  where
+    solid = argb 0xff
 
 --------------------------------------------------------------------------------
 -- TreeSelect Navigation

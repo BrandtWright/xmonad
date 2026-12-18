@@ -2,7 +2,7 @@ module User.Apps where
 
 import XMonad
 
-import User.Spawn (safeSpawn)
+import User.Spawn (spawnChecked)
 import User.Terminal
 
 -- Launchers
@@ -72,7 +72,7 @@ openLoDraw = spawn "libreoffice --draw"
 -- Browsers
 
 openBrowser :: X ()
-openBrowser = safeSpawn "browser-open"
+openBrowser = spawnChecked "browser-open"
 
 openVivaldi :: X ()
 openVivaldi = spawn "vivaldi-stable"
@@ -81,7 +81,7 @@ openLuakit :: X ()
 openLuakit = spawn "luakit"
 
 openArchWiki :: X ()
-openArchWiki = safeSpawn "wiki-open"
+openArchWiki = spawnChecked "wiki-open"
 
 -- Design
 

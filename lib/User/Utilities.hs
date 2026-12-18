@@ -2,41 +2,41 @@ module User.Utilities where
 
 import XMonad
 
-import User.Spawn (safeSpawn)
+import User.Spawn (spawnChecked)
 
 -- Dictionaries
 
 dictLookup :: X ()
-dictLookup = safeSpawn "word-define"
+dictLookup = spawnChecked "word-define"
 
 -- Thesauri
 
 thesaurusLookup :: X ()
-thesaurusLookup = safeSpawn "word-synonyms"
+thesaurusLookup = spawnChecked "word-synonyms"
 
 -- Calculators
 
 quickCalculator :: X ()
-quickCalculator = safeSpawn "calculator-open"
+quickCalculator = spawnChecked "calculator-open"
 
 openQalculate :: X ()
-openQalculate = safeSpawn "qalculate-gtk"
+openQalculate = spawnChecked "qalculate-gtk"
 
 -- Screenshots
 
 takeScreenshot :: X ()
-takeScreenshot = safeSpawn "flameshot gui"
+takeScreenshot = spawnChecked "flameshot gui"
 
 -- Notifications
 
 closeNotification :: X ()
-closeNotification = safeSpawn "dunstctl close"
+closeNotification = spawnChecked "dunstctl close"
 
 -- | Show the last one that closed, then the one before it, and so on
 lastNotification :: X ()
-lastNotification = safeSpawn "dunstctl history-pop"
+lastNotification = spawnChecked "dunstctl history-pop"
 
 -- | For a talk or a shared screen: notifications wait and the screen stays
 -- on, until it's toggled off; the bar shows it meanwhile
 togglePresenting :: X ()
-togglePresenting = safeSpawn "presenting toggle"
+togglePresenting = spawnChecked "presenting toggle"

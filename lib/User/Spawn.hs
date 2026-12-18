@@ -1,5 +1,5 @@
 module User.Spawn (
-    safeSpawn,
+    spawnChecked,
 ) where
 
 import Control.Monad.IO.Class (liftIO)
@@ -9,8 +9,8 @@ import XMonad (X, spawn)
 {- | Spawn a command, but check if the executable exists first.
 If missing, display a notification instead of failing silently.
 -}
-safeSpawn :: String -> X ()
-safeSpawn cmd = do
+spawnChecked :: String -> X ()
+spawnChecked cmd = do
     let executable = takeWhile (/= ' ') cmd
     exists <- liftIO $ findExecutable executable
     case exists of

@@ -2,7 +2,7 @@ module User.Hardware where
 
 import XMonad
 
-import User.Spawn (safeSpawn)
+import User.Spawn (spawnChecked)
 import User.Terminal
 
 -- Keyboard
@@ -20,7 +20,7 @@ openAppMenu =
 -- Mouse
 
 toggleTouchPad :: X ()
-toggleTouchPad = safeSpawn "touchpad toggle"
+toggleTouchPad = spawnChecked "touchpad toggle"
 
 -- Network
 
@@ -35,27 +35,27 @@ joinWifi = launchHeldTUI "sudo wifi-menu" "100x30"
 -- Sound
 
 increaseVolume :: X ()
-increaseVolume = safeSpawn "volume up"
+increaseVolume = spawnChecked "volume up"
 
 decreaseVolume :: X ()
-decreaseVolume = safeSpawn "volume down"
+decreaseVolume = spawnChecked "volume down"
 
 toggleVolume :: X ()
-toggleVolume = safeSpawn "volume toggle"
+toggleVolume = spawnChecked "volume toggle"
 
 -- Microphone
 
 increaseMicrophone :: X ()
-increaseMicrophone = safeSpawn "volume -m up"
+increaseMicrophone = spawnChecked "volume -m up"
 
 decreaseMicrophone :: X ()
-decreaseMicrophone = safeSpawn "volume -m down"
+decreaseMicrophone = spawnChecked "volume -m down"
 
 toggleMicrophone :: X ()
-toggleMicrophone = safeSpawn "volume -m toggle"
+toggleMicrophone = spawnChecked "volume -m toggle"
 
 selectMicrophone :: X ()
-selectMicrophone = safeSpawn "volume -m select"
+selectMicrophone = spawnChecked "volume -m select"
 
 -- The mixer's recording view: the microphones' levels.
 openAlsaCaptureMixer :: X ()
@@ -64,16 +64,16 @@ openAlsaCaptureMixer = launchFloatingTUI "alsamixer -V capture" "120x30"
 -- Players: whichever one played last, a browser's too
 
 playPause :: X ()
-playPause = safeSpawn "playerctl play-pause"
+playPause = spawnChecked "playerctl play-pause"
 
 nextTrack :: X ()
-nextTrack = safeSpawn "playerctl next"
+nextTrack = spawnChecked "playerctl next"
 
 previousTrack :: X ()
-previousTrack = safeSpawn "playerctl previous"
+previousTrack = spawnChecked "playerctl previous"
 
 selectPulseAudioSink :: X ()
-selectPulseAudioSink = safeSpawn "volume select"
+selectPulseAudioSink = spawnChecked "volume select"
 
 openAlsaMixer :: X ()
 openAlsaMixer = launchFloatingTUI "alsamixer" "120x30"
@@ -81,7 +81,7 @@ openAlsaMixer = launchFloatingTUI "alsamixer" "120x30"
 -- Display
 
 increaseBrightness :: X ()
-increaseBrightness = safeSpawn "brightness up"
+increaseBrightness = spawnChecked "brightness up"
 
 decreaseBrightness :: X ()
-decreaseBrightness = safeSpawn "brightness down"
+decreaseBrightness = spawnChecked "brightness down"

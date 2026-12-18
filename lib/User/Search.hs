@@ -2,27 +2,27 @@ module User.Search where
 
 import XMonad
 
-import User.Spawn (safeSpawn)
+import User.Spawn (spawnChecked)
 import User.Terminal
 
 -- Password
 
 findPassword :: X ()
-findPassword = safeSpawn "pass-pick -t"
+findPassword = spawnChecked "pass-pick -t"
 
 findUserName :: X ()
-findUserName = safeSpawn "pass-pick -t -u"
+findUserName = spawnChecked "pass-pick -t -u"
 
 -- Documentation
 
 findManPage :: X ()
-findManPage = safeSpawn "man-open"
+findManPage = spawnChecked "man-open"
 
 findCommand :: X ()
 findCommand = launchHeldTUI "navi" "120x30"
 
 searchTldr :: X ()
-searchTldr = safeSpawn "tldr-open"
+searchTldr = spawnChecked "tldr-open"
 
 -- Notes
 
@@ -38,4 +38,4 @@ fzfEmojis :: X ()
 fzfEmojis = launchFloatingTUI "emoji-pick" "100x30"
 
 dmenuEmojis :: X ()
-dmenuEmojis = safeSpawn "emoji-pick"
+dmenuEmojis = spawnChecked "emoji-pick"

@@ -14,7 +14,6 @@
 
 import Data.Map qualified as M
 import Data.Monoid
-import System.Exit (exitSuccess)
 import XMonad
 import XMonad.Hooks.StatusBar
 import XMonad.Hooks.StatusBar.PP
@@ -31,7 +30,7 @@ import XMonad.Util.SpawnOnce
 
 import User.Bindings (keyMap, reportDuplicateKeys)
 import User.Layouts (layoutIcon, layouts)
-import User.Session (lockScreen, recompileAndRestartXmonad, recompileXmonad, restartXmonad)
+import User.Session (lockScreen, logOut, recompileAndRestartXmonad, recompileXmonad, restartXmonad)
 import User.Terminal
 import User.Theme
 import User.Windows (closeWindow)
@@ -77,7 +76,7 @@ myServerCommands =
     , ("restart", restartXmonad)
     , ("recompile", recompileXmonad)
     , ("recompile-restart", recompileAndRestartXmonad)
-    , ("quit", io exitSuccess)
+    , ("quit", logOut)
     , ("next-workspace", nextWorkspace)
     , ("prev-workspace", prevWorkspace)
     , ("next-layout", nextLayout)

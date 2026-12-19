@@ -37,7 +37,7 @@ import User.Terminal
 -- Launchers
 
 dmenuRun :: X ()
-dmenuRun = spawn "dmenu_run -c -bw 1 -l 10"
+dmenuRun = spawnChecked "dmenu_run -c -bw 1 -l 10"
 
 -- Scratch Pads
 
@@ -64,13 +64,13 @@ openNcmpcpp = launchTUI "ncmpcpp" (Just "Music Player") Nothing
 -- File Managers
 
 openNautilus :: X ()
-openNautilus = spawn "nautilus"
+openNautilus = spawnChecked "nautilus"
 
 openThunar :: X ()
-openThunar = spawn "thunar"
+openThunar = spawnChecked "thunar"
 
 openPcmanfm :: X ()
-openPcmanfm = spawn "pcmanfm"
+openPcmanfm = spawnChecked "pcmanfm"
 
 openRanger :: X ()
 openRanger = launchTUI "ranger" Nothing Nothing
@@ -79,24 +79,24 @@ openVifm :: X ()
 openVifm = launchTUI "vifm" Nothing Nothing
 
 openFileRoller :: X ()
-openFileRoller = spawn "file-roller"
+openFileRoller = spawnChecked "file-roller"
 
 -- Office
 
 openLoCalc :: X ()
-openLoCalc = spawn "localc"
+openLoCalc = spawnChecked "localc"
 
 openLoWriter :: X ()
-openLoWriter = spawn "lowriter"
+openLoWriter = spawnChecked "lowriter"
 
 openLoBase :: X ()
-openLoBase = spawn "lobase"
+openLoBase = spawnChecked "lobase"
 
 openLoImpress :: X ()
-openLoImpress = spawn "loimpress"
+openLoImpress = spawnChecked "loimpress"
 
 openLoDraw :: X ()
-openLoDraw = spawn "libreoffice --draw"
+openLoDraw = spawnChecked "libreoffice --draw"
 
 -- Browsers
 
@@ -104,10 +104,10 @@ openBrowser :: X ()
 openBrowser = spawnChecked "browser-open"
 
 openVivaldi :: X ()
-openVivaldi = spawn "vivaldi-stable"
+openVivaldi = spawnChecked "vivaldi-stable"
 
 openLuakit :: X ()
-openLuakit = spawn "luakit"
+openLuakit = spawnChecked "luakit"
 
 openArchWiki :: X ()
 openArchWiki = spawnChecked "wiki-open"
@@ -115,10 +115,10 @@ openArchWiki = spawnChecked "wiki-open"
 -- Design
 
 openBlender :: X ()
-openBlender = spawn "blender"
+openBlender = spawnChecked "blender"
 
 openGimp :: X ()
-openGimp = spawn "gimp"
+openGimp = spawnChecked "gimp"
 
 -- System Monitors
 
@@ -143,4 +143,4 @@ openPersonalWiki =
 -- Misc
 
 openZathura :: X ()
-openZathura = spawn "zathura"
+openZathura = spawnChecked "zathura"

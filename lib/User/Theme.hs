@@ -4,6 +4,8 @@ module User.Theme (
     fontMononokiNerdFontRegular12,
     barForeground,
     barBackground,
+    raisedForeground,
+    raisedBackground,
     accentForeground,
     selectedItemForeground,
     selectedItemBackground,
@@ -83,6 +85,13 @@ barForeground = spf "bar.fg" "#ab9383"
 
 barBackground :: String
 barBackground = spf "bar.bg" "#231d18"
+
+-- | What floats above the page: the key tree's entries.
+raisedForeground :: String
+raisedForeground = spf "raised.fg" "#e9dab6"
+
+raisedBackground :: String
+raisedBackground = spf "raised.bg" "#2e2621"
 
 -- | The accent: the current workspace, the prompts' border.
 accentForeground :: String

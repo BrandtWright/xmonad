@@ -23,10 +23,10 @@ keymapTreeConfig :: TS.TSConfig (X ())
 keymapTreeConfig =
     TS.TSConfig
         { TS.ts_hidechildren = True
-        , TS.ts_background = argb 0xc0 documentBackground
+        , TS.ts_background = argb 0xf0 "#000000" -- a shade, nearly solid: the hints are drawn on it
         , TS.ts_font = fontJetBrainsMonoSize10
-        , TS.ts_node = (solid barForeground, solid barBackground)
-        , TS.ts_nodealt = (solid barForeground, solid documentBackground)
+        , TS.ts_node = entry
+        , TS.ts_nodealt = entry
         , TS.ts_highlight = (solid selectedItemForeground, solid selectedItemBackground)
         , TS.ts_extra = solid barForeground
         , TS.ts_node_width = 260
@@ -38,6 +38,7 @@ keymapTreeConfig =
         }
   where
     solid = argb 0xff
+    entry = (solid raisedForeground, solid raisedBackground)
     navigation =
         M.fromList
             [ ((0, xK_Escape), TS.cancel)

@@ -1,4 +1,5 @@
 module User.Search (
+    searchSite,
     findPassword,
     findUserName,
     findManPage,
@@ -14,6 +15,13 @@ import XMonad
 
 import User.Spawn (spawnChecked)
 import User.Terminal
+
+-- Websites
+
+-- | Ask what to search for, and show the results in the browser. The sites are
+-- site-search's own list: @site-search -l@.
+searchSite :: String -> X ()
+searchSite site = spawnChecked ("site-search " ++ site)
 
 -- Password
 

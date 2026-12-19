@@ -70,8 +70,8 @@ says the command wasn't found; the rest still works.
   `pick` (a `dmenu` wrapper) for the search
 - My scripts: `bookmark-add`, `bookmark-open`, `brightness`, `browser-open`,
   `calculator-open`, `dotfile-edit`, `dotfile-stage`, `emoji-pick`,
-  `key-wait`, `man-open`, `pass-pick`, `presenting`, `repo-shell`,
-  `repo-tig`, `scratch-open`, `script-edit`, `session-open`, `slip`,
+  `key-wait`, `man-open`, `pass-pick`, `presenting`, `repo-shell`, `repo-tig`,
+  `scratch-open`, `script-edit`, `session-open`, `site-search`, `slip`,
   `tldr-open`, `touchpad`, `volume`, `vpn`, `wiki-open`, `word-define`,
   `word-synonyms`
 

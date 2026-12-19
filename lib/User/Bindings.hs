@@ -322,6 +322,44 @@ allBindings =
             [ Action 0 xK_d "Dmenu" dmenuEmojis
             , Action 0 xK_f "Fzf" fzfEmojis
             ]
+        , Group
+            0
+            xK_w
+            "Web"
+            [ Action 0 xK_w "DuckDuckGo" (searchSite "web")
+            , Action 0 xK_k "Wikipedia" (searchSite "wikipedia")
+            , Action 0 xK_y "YouTube" (searchSite "youtube")
+            , Action 0 xK_m "Google Maps" (searchSite "maps")
+            , Action 0 xK_a "ArchWiki" (searchSite "archwiki")
+            , Action 0 xK_p "Arch Packages" (searchSite "arch-packages")
+            , Action 0 xK_u "AUR" (searchSite "aur")
+            , Action 0 xK_g "GitHub" (searchSite "github")
+            , Action 0 xK_c "GitHub Code" (searchSite "github-code")
+            ]
+        , Group
+            0
+            xK_d
+            "Documentation"
+            [ Action 0 xK_d "DevDocs" (searchSite "devdocs")
+            , Action 0 xK_a "Ansible" (searchSite "ansible")
+            , Action 0 xK_h "Hoogle" (searchSite "hoogle")
+            , Action 0 xK_n "Microsoft Learn" (searchSite "microsoft")
+            , Action 0 xK_k "Kubernetes" (searchSite "kubernetes")
+            , Action 0 xK_o "Docker" (searchSite "docker")
+            , Action 0 xK_w "AWS" (searchSite "aws")
+            , Action 0 xK_m "Arch Manual Pages" (searchSite "arch-man")
+            , Action 0 xK_s "Stack Overflow" (searchSite "stackoverflow")
+            , Action 0 xK_e "explainshell" (searchSite "explainshell")
+            ]
+        , Group
+            0
+            xK_r
+            "Package Registries"
+            [ Action 0 xK_d "Docker Hub" (searchSite "dockerhub")
+            , Action 0 xK_p "PyPI" (searchSite "pypi")
+            , Action 0 xK_n "npm" (searchSite "npm")
+            , Action 0 xK_g "NuGet" (searchSite "nuget")
+            ]
         , Action 0 xK_m "Man Pages" findManPage
         , Action 0 xK_n "Notes" findNote
         , Action 0 xK_c "Commands" findCommand

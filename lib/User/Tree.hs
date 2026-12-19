@@ -1,8 +1,10 @@
 module User.Tree (launchKeyTree) where
 
 import Data.Map qualified as M
+import Data.Tree (Tree, flatten)
 import XMonad
 import XMonad.Actions.TreeSelect qualified as TS
+import XMonad.Util.Font (initXMF, releaseXMF, textWidthXMF)
 
 import User.Keys (Binding, toTreeNodes)
 import User.Theme
@@ -13,23 +15,37 @@ import User.Theme
 
 -- | The tree as a menu: pick an action to run it.
 launchKeyTree :: [Binding] -> X ()
-launchKeyTree = TS.treeselectAction keymapTreeConfig . toTreeNodes
+launchKeyTree bindings = do
+    width <- longestName nodes
+    TS.treeselectAction (keymapTreeConfig (width + 2 * margin)) nodes
+  where
+    nodes = toTreeNodes bindings
+    margin = 8 -- what TreeSelect leaves before a name
+
+-- | The width of the longest name, in pixels, in the menu's font.
+longestName :: [Tree (TS.TSNode a)] -> X Int
+longestName nodes = do
+    dpy <- asks display
+    font <- initXMF fontJetBrainsMonoSize10
+    widths <- mapM (textWidthXMF dpy font . TS.tsn_name) (concatMap flatten nodes)
+    releaseXMF font
+    return (maximum (0 : widths))
 
 --------------------------------------------------------------------------------
 -- TreeSelect Config
 --------------------------------------------------------------------------------
 
-keymapTreeConfig :: TS.TSConfig (X ())
-keymapTreeConfig =
+keymapTreeConfig :: Int -> TS.TSConfig (X ())
+keymapTreeConfig width =
     TS.TSConfig
         { TS.ts_hidechildren = True
-        , TS.ts_background = argb 0xf0 "#000000" -- a shade, nearly solid: the hints are drawn on it
+        , TS.ts_background = argb 0xc0 "#000000"
         , TS.ts_font = fontJetBrainsMonoSize10
-        , TS.ts_node = entry
-        , TS.ts_nodealt = entry
+        , TS.ts_node = (solid raisedForeground, solid raisedBackground)
+        , TS.ts_nodealt = (solid raisedForeground, solid barBackground)
         , TS.ts_highlight = (solid selectedItemForeground, solid selectedItemBackground)
         , TS.ts_extra = solid barForeground
-        , TS.ts_node_width = 260
+        , TS.ts_node_width = width
         , TS.ts_node_height = 24
         , TS.ts_originX = 0
         , TS.ts_originY = 0
@@ -38,7 +54,6 @@ keymapTreeConfig =
         }
   where
     solid = argb 0xff
-    entry = (solid raisedForeground, solid raisedBackground)
     navigation =
         M.fromList
             [ ((0, xK_Escape), TS.cancel)

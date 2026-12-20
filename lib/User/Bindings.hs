@@ -19,9 +19,11 @@ import User.Dotfiles
 import User.Git
 import User.Hardware
 import User.Keys
+import User.New
+import User.Scratchpads
 import User.Search
 import User.Session
-import User.Tasks
+import User.System
 import User.Terminal
 import User.Tree (launchKeyTree)
 import User.Utilities
@@ -69,9 +71,10 @@ allBindings =
             , Action super xK_equal "Increase Window Spacing" incrementWindowSpacing
             , Action super xK_minus "Decrease Window Spacing" decrementWindowSpacing
             , Action super xK_Return "Open Terminal" launchTerm
-            , Action super xK_d "Open Scratch Pad" openScratchPad
+            , Action super xK_d "Notes Scratch Pad" padNotes
             , Action super xK_p "Dmenu Run" dmenuRun
-            , Action super xK_slash "Scratch Pad Terminal" scratchPadTerminal
+            , Action super xK_t "Task List" padTasks
+            , Action super xK_slash "Scratch Pad Terminal" padTerminal
             , Action super xK_g "Go to Urgent Window" focusUrgentWindow
             , Action super xK_BackSpace "Close Notification" closeNotification
             , Action super xK_F1 "Restart Picom" restartPicom
@@ -97,7 +100,7 @@ allBindings =
             , Action controlSuper xK_a "Copy Window to All" copyWindowToAllWorkspaces
             , Action controlSuper xK_c "Kill Other Copies" killOtherWindowCopies
             , Action controlSuper xK_t "Push to Tiling" pushWindowToTilingMode
-            , Action controlSuper xK_d "Open Work Scratch Pad" openWorkScratchPad
+            , Action controlSuper xK_d "Work Scratch Pad" padWork
             , Action controlSuper xK_semicolon "View Keybinds" viewKeyBinds
             ]
         , Section
@@ -133,15 +136,18 @@ allBindings =
             , Action 0 xK_Print "Screenshot" takeScreenshot
             ]
         ]
-    , -- XMonad Commands (M-q prefix)
+    , -- Session (M-q prefix)
       Group
         super
         xK_q
-        "XMonad"
-        [ Action 0 xK_r "Recompile and Restart" recompileAndRestartXmonad
+        "Session"
+        [ Action 0 xK_r "Recompile and Restart XMonad" recompileAndRestartXmonad
         , Action 0 xK_k "Lock Screen" lockScreen
         , Action 0 xK_n "Toggle Presenting" togglePresenting
         , Action 0 xK_p "Restart Picom" restartPicom
+        , Action 0 xK_s "Suspend" suspend
+        , Action shiftMask xK_r "Restart the Computer" restartComputer
+        , Action shiftMask xK_p "Power Off" powerOff
         , Action shiftMask xK_q "Log Out" logOut
         , Group
             0
@@ -162,7 +168,6 @@ allBindings =
         , Action shiftMask xK_space "Reset Layout" resetLayout
         , Action 0 xK_f "Toggle Full Screen" toggleFullScreen
         , Action 0 xK_u "True Full Screen" toggleTrueFullScreen
-        , Action shiftMask xK_f "True Full Screen" toggleTrueFullScreen
         , Action 0 xK_v "Refresh Workspace" refreshWorkspace
         , Action 0 xK_equal "Increase Window Spacing" incrementWindowSpacing
         , Action 0 xK_minus "Decrease Window Spacing" decrementWindowSpacing
@@ -176,10 +181,10 @@ allBindings =
                 ++ [Action 0 xK_y "Next Empty" moveToNextEmptyWorkspace]
                 )
         ]
-    , -- Window Commands (M-n prefix)
+    , -- Window Commands (M-S-w prefix)
       Group
-        super
-        xK_n
+        shiftSuper
+        xK_w
         "Window"
         [ Action 0 xK_g "Goto Window" gotoWindow
         , Action 0 xK_b "Find Window and Bring to Workspace" bringWindow
@@ -214,42 +219,40 @@ allBindings =
             "Send to Workspace"
             (workspaceActions pushWindowToWorkspace)
         ]
-    , -- Dotfiles (M-. prefix)
-      Group
-        super
-        xK_period
-        "Dotfiles"
-        [ Action 0 xK_b "Stage Dotfiles" stageDotfiles
-        , Action 0 xK_c "Edit Dotfiles" editDotfiles
-        , Action 0 xK_s "Edit Scripts" editScripts
-        ]
-    , -- Applications (M-o prefix)
+    , -- Open (M-o prefix): each named for the thing it puts on the screen
       Group
         super
         xK_o
-        "Applications"
-        [ Group
-            0
-            xK_o
-            "Office"
-            [ Action 0 xK_c "Calc" openLoCalc
-            , Action 0 xK_w "Writer" openLoWriter
-            , Action 0 xK_b "Base" openLoBase
-            , Action 0 xK_p "Impress" openLoImpress
-            , Action 0 xK_d "Draw" openLoDraw
-            ]
+        "Open"
+        [ Action 0 xK_m "Mark (Web Bookmark)" openWebBookmark
+        , Action 0 xK_o "LibreOffice" openLibreOffice
         , Group
             0
             xK_b
-            "Browsers"
+            "Browser"
             [ Action 0 xK_b "Brave" openBrowser
             , Action 0 xK_v "Vivaldi" openVivaldi
             , Action 0 xK_l "Luakit" openLuakit
             ]
         , Group
             0
+            xK_c
+            "Communication"
+            [ Action 0 xK_m "Mail" openMail
+            , Action 0 xK_r "News" openNews
+            , Action 0 xK_i "Chat" openChat
+            ]
+        , Group
+            0
+            xK_d
+            "Design"
+            [ Action 0 xK_g "Gimp" openGimp
+            , Action 0 xK_b "Blender" openBlender
+            ]
+        , Group
+            0
             xK_f
-            "File Explorer"
+            "Files"
             [ Action 0 xK_n "Nautilus" openNautilus
             , Action 0 xK_t "Thunar" openThunar
             , Action 0 xK_p "Pcmanfm" openPcmanfm
@@ -259,49 +262,34 @@ allBindings =
             ]
         , Group
             0
-            xK_s
-            "System Monitor"
-            [ Action 0 xK_h "Htop" openHtop
-            , Action 0 xK_b "Btop" openBtop
-            , Action 0 xK_l "Glances" openGlances
+            xK_t
+            "Terminal"
+            [ Action 0 xK_t "Terminal" launchTerm
+            , Action 0 xK_f "Floating" launchFloatingTerm
+            , Action 0 xK_s "Tmux Session" openSession
+            , Action 0 xK_a "Alacritty" openAlacritty
             ]
         , Group
             0
-            xK_d
-            "Design Tools"
-            [ Action 0 xK_g "Gimp" openGimp
-            , Action 0 xK_b "Blender" openBlender
+            xK_v
+            "Development"
+            [ Action 0 xK_c "VS Code" openVsCode
+            , Action 0 xK_v "Virtual Machines" openVirtManager
+            , Action 0 xK_k "Kubernetes" openK9s
             ]
-        , Group
-            0
-            xK_m
-            "Media"
-            [ Action 0 xK_n "Ncmpcpp" openNcmpcpp
-            ]
-        , Group
-            0
-            xK_w
-            "Wikis"
-            [ Action 0 xK_p "Personal Wiki" openPersonalWiki
-            , Action 0 xK_a "Arch Wiki" openArchWiki
-            ]
-        , Action 0 xK_t "Tmux" openTmux
-        , Action 0 xK_n "Create Note" createNote
-        , Action 0 xK_r "Zathura" openZathura
         ]
-    , -- Bookmarks (M-m prefix)
+    , -- New (M-n prefix)
       Group
         super
-        xK_m
-        "Bookmarks"
-        [ Action 0 xK_o "Open Web Bookmark" openWebBookmark
-        , Action 0 xK_n "New Web Bookmark" createWebBookmark
-        , Group
-            0
-            xK_m
-            "Menu"
-            [ Action 0 xK_o "Commands" findCommand
-            ]
+        xK_n
+        "New"
+        [ Action 0 xK_n "Note" newNote
+        , Action 0 xK_t "Task" newTask
+        , Action 0 xK_r "Reminder" newReminder
+        , Action 0 xK_m "Mark (Web Bookmark)" newBookmark
+        , Action 0 xK_s "Script" newScript
+        , Action 0 xK_d "Document" newDocument
+        , Action 0 xK_c "Spreadsheet" newSpreadsheet
         ]
     , -- Search (M-s prefix)
       Group
@@ -315,13 +303,7 @@ allBindings =
             [ Action 0 xK_u "Username" findUserName
             , Action 0 xK_p "Password" findPassword
             ]
-        , Group
-            0
-            xK_e
-            "Emojis"
-            [ Action 0 xK_d "Dmenu" dmenuEmojis
-            , Action 0 xK_f "Fzf" fzfEmojis
-            ]
+        , Action 0 xK_e "Emojis" findEmoji
         , Group
             0
             xK_w
@@ -360,6 +342,9 @@ allBindings =
             , Action 0 xK_n "npm" (searchSite "npm")
             , Action 0 xK_g "NuGet" (searchSite "nuget")
             ]
+        , Action 0 xK_s "Any Site" searchAnySite
+        , Action 0 xK_t "Tasks" findTask
+        , Action 0 xK_a "Arch Wiki, Offline" searchArchWiki
         , Action 0 xK_m "Man Pages" findManPage
         , Action 0 xK_n "Notes" findNote
         , Action 0 xK_c "Commands" findCommand
@@ -375,37 +360,65 @@ allBindings =
         , Action 0 xK_Print "Screenshot" takeScreenshot
         , Action 0 xK_d "Dictionary" dictLookup
         , Action 0 xK_t "Thesaurus" thesaurusLookup
+        , Group
+            0
+            xK_n
+            "Notifications"
+            [ Action 0 xK_c "Close" closeNotification
+            , Action 0 xK_l "Show the Last One" lastNotification
+            ]
         ]
     , -- Git (M-, prefix)
       Group
         super
         xK_comma
         "Git"
-        [ Action 0 xK_t "Tig (fzf)" findRepoAndTig
-        , Action 0 xK_d "Tig (dmenu)" dmenuTig
+        [ Action 0 xK_t "Tig" findRepoAndTig
         , Action 0 xK_o "Open Repo" findRepoAndOpenInConsole
+        ]
+    , -- Dotfiles (M-. prefix)
+      Group
+        super
+        xK_period
+        "Dotfiles"
+        [ Action 0 xK_b "Stage Dotfiles" stageDotfiles
+        , Action 0 xK_c "Edit Dotfiles" editDotfiles
+        , Action 0 xK_s "Edit Scripts" editScripts
         ]
     , -- Scratch Pads (M-r prefix)
       Group
         super
         xK_r
         "Scratch Pads"
-        [ Action 0 xK_b "Btop" scratchPadBtop
-        , Action 0 xK_h "Htop" scratchPadHtop
+        [ Action 0 xK_b "Btop" padBtop
+        , Action 0 xK_h "Htop" padHtop
+        , Action 0 xK_t "Terminal" padTerminal
+        , Action 0 xK_n "Notes" padNotes
+        , Action 0 xK_w "Work Notes" padWork
+        , Action 0 xK_l "Task List" padTasks
+        , Action 0 xK_m "Music" padMusic
+        , Action 0 xK_v "Volume" padVolume
         ]
-    , -- Tasks (M-t prefix)
+    , -- System (M-x prefix)
       Group
         super
-        xK_t
-        "Tasks"
-        [ Action 0 xK_l "List Tasks" showTasks
+        xK_x
+        "System"
+        [ Action 0 xK_i "Install a Package" installPackage
+        , Action 0 xK_k "End a Process" endProcess
+        , Action 0 xK_b "Last Backup" backupStatus
+        , Action 0 xK_p "Last Provisioning Run" provisionStatus
         ]
     , -- Hardware (M-a prefix)
       Group
         super
         xK_a
         "Hardware"
-        [ Group
+        [ Action 0 xK_b "Bluetooth" openBluetooth
+        , Action 0 xK_c "Scanner" openScanner
+        , Action 0 xK_r "Printers" openPrinters
+        , Action 0 xK_w "Webcam" openWebcam
+        , Group
             0
             xK_k
             "Keyboard"
@@ -432,7 +445,8 @@ allBindings =
             , Action 0 xK_d "Decrease Volume" decreaseVolume
             , Action 0 xK_t "Toggle Mute" toggleVolume
             , Action 0 xK_s "Select Output" selectPulseAudioSink
-            , Action 0 xK_o "Alsa Mixer" openAlsaMixer
+            , Action 0 xK_p "Pavucontrol" openPavucontrol
+            , Action 0 xK_o "Mixer" padVolume
             ]
         , Group
             0
@@ -442,7 +456,7 @@ allBindings =
             , Action 0 xK_d "Decrease Volume" decreaseMicrophone
             , Action 0 xK_t "Toggle Mute" toggleMicrophone
             , Action 0 xK_s "Select Microphone" selectMicrophone
-            , Action 0 xK_o "Alsa Mixer, Recording" openAlsaCaptureMixer
+            , Action 0 xK_o "Mixer" openMicrophoneMixer
             ]
         , Group
             0

@@ -3,6 +3,9 @@ module User.Session (
     restartXmonad,
     recompileAndRestartXmonad,
     logOut,
+    suspend,
+    restartComputer,
+    powerOff,
     lockScreen,
     restartPicom,
 ) where
@@ -31,12 +34,34 @@ restartXmonad = spawn "xmonad --restart"
 recompileAndRestartXmonad :: X ()
 recompileAndRestartXmonad = spawn "xmonad --recompile && xmonad --restart"
 
--- | End the session, after asking. "No" comes first, so Enter alone, or Escape,
--- changes nothing.
+-- | End the session, after asking
 logOut :: X ()
-logOut = menuMapArgs "dmenu" ["-i", "-p", "Log out?"] answers >>= fromMaybe doNothing
+logOut = confirm "Log out?" (io exitSuccess)
+
+-- Power
+
+-- | Sleep, with everything kept in memory. The screen locks first, where
+-- something such as xss-lock waits for it.
+suspend :: X ()
+suspend = systemctl "suspend"
+
+restartComputer :: X ()
+restartComputer = confirm "Restart the computer?" (systemctl "reboot")
+
+powerOff :: X ()
+powerOff = confirm "Power off?" (systemctl "poweroff")
+
+-- | With a notice if it's refused, such as while an update holds it off.
+systemctl :: String -> X ()
+systemctl verb =
+    spawn $ "out=$(systemctl " ++ verb ++ " 2>&1) || notify-send -u critical 'Could not " ++ verb ++ "' \"$out\""
+
+-- | Ask first. "No" comes first, so Enter alone, or Escape, changes nothing.
+confirm :: String -> X () -> X ()
+confirm question action =
+    menuMapArgs "dmenu" ["-i", "-p", question] answers >>= fromMaybe doNothing
   where
-    answers = M.fromList [("No", doNothing), ("Yes", io exitSuccess)]
+    answers = M.fromList [("No", doNothing), ("Yes", action)]
 
 -- Screen
 

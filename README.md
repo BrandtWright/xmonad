@@ -26,7 +26,8 @@ runs it too, giving it the path for XMonad's binary.
 | `lib/User/Keys.hs` | What that tree becomes: XMonad's keys, their hints, the menu |
 | `lib/User/Tree.hs` | The menu's look and its own keys |
 | `lib/User/Layouts.hs` | The layouts, and their icons |
-| `lib/User/Workspaces.hs` | The workspaces, the scratchpads, full screen |
+| `lib/User/Workspaces.hs` | The workspaces, full screen |
+| `lib/User/Scratchpads.hs` | The scratch pads: windows a key shows and hides |
 | `lib/User/Windows.hs` | Focusing, moving and sizing windows |
 | `lib/User/Theme.hs` | Colours and fonts |
 | `lib/User/Terminal.hs` | Starting programs in a terminal |
@@ -40,6 +41,12 @@ Super is the modifier. Three keys show all the others:
 - `Super+;` opens them as a menu
 - `Super+Shift+;` searches them, and runs the one chosen
 - `Super+Ctrl+;` shows them as a PDF
+
+The first key says what to do (`Super+O` open, `Super+N` new, `Super+S`
+search), or what it's about (`Super+W` workspace, `Super+Shift+W` window,
+`Super+Q` session, `Super+A` hardware, `Super+X` system). Under Open, an entry
+is named for the thing it shows; a program's name is for where there are
+several to choose from. Any other program opens by name with `Super+P`.
 
 To add a key, add its action to the module for its subject, and to that
 module's export list:
@@ -68,12 +75,14 @@ says the command wasn't found; the rest still works.
 - The desktop: `st`, `dmenu`, `xmobar`, `picom`, `dunst`, `xdotool`
 - Showing the keys: `pandoc`, `typst` and `zathura` for the PDF, and my
   `pick` (a `dmenu` wrapper) for the search
-- My scripts: `bookmark-add`, `bookmark-open`, `brightness`, `browser-open`,
-  `calculator-open`, `dotfile-edit`, `dotfile-stage`, `emoji-pick`,
-  `key-wait`, `man-open`, `pass-pick`, `presenting`, `repo-shell`, `repo-tig`,
-  `scratch-open`, `script-edit`, `session-open`, `site-search`, `slip`,
-  `tldr-open`, `touchpad`, `volume`, `vpn`, `wiki-open`, `word-define`,
-  `word-synonyms`
+- My scripts: `backup-status`, `bookmark-add`, `bookmark-open`, `brightness`,
+  `browser-open`, `calculator-open`, `dotfile-edit`, `dotfile-stage`,
+  `emoji-pick`, `key-wait`, `man-open`, `package-install`, `pass-pick`,
+  `presenting`, `process-kill`, `provision`, `reminder-set`, `repo-shell`,
+  `repo-tig`, `scratch-open`, `script-edit`, `script-new`, `session-open`,
+  `site-search`, `slip`, `task-add`, `task-find`, `tldr-open`, `touchpad`,
+  `volume`, `vpn`, `wiki-open`, `word-define`, `word-synonyms`
+- Suspend, restart and power off: `systemctl`
 
 ## Colours and fonts
 

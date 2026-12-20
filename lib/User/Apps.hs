@@ -1,32 +1,25 @@
 module User.Apps (
     dmenuRun,
-    openScratchPad,
-    openWorkScratchPad,
     openSession,
-    openTmux,
-    openNcmpcpp,
+    openMail,
+    openNews,
+    openChat,
+    openAlacritty,
+    openVsCode,
+    openVirtManager,
+    openK9s,
+    openLibreOffice,
     openNautilus,
     openThunar,
     openPcmanfm,
     openRanger,
     openVifm,
     openFileRoller,
-    openLoCalc,
-    openLoWriter,
-    openLoBase,
-    openLoImpress,
-    openLoDraw,
     openBrowser,
     openVivaldi,
     openLuakit,
-    openArchWiki,
     openBlender,
     openGimp,
-    openGlances,
-    openHtop,
-    openBtop,
-    openPersonalWiki,
-    openZathura,
 ) where
 
 import XMonad
@@ -39,27 +32,35 @@ import User.Terminal
 dmenuRun :: X ()
 dmenuRun = spawnChecked "dmenu_run -c -bw 1 -l 10"
 
--- Scratch Pads
-
-openScratchPad :: X ()
-openScratchPad = launchFloatingTUI "scratch-open" "90x30"
-
-openWorkScratchPad :: X ()
-openWorkScratchPad =
-    launchFloatingTUI "nvim $HOME/data/projects/work/scratch.md" "90x30"
-
 -- Terminals
 
 openSession :: X ()
 openSession = launchTUI "session-open" Nothing Nothing
 
-openTmux :: X ()
-openTmux = launchTUI "tmux" (Just "Tmux-Deluxe") Nothing
+openAlacritty :: X ()
+openAlacritty = spawnChecked "alacritty"
 
--- Music
+-- Communication: each in its own tmux session, started if it isn't running
 
-openNcmpcpp :: X ()
-openNcmpcpp = launchTUI "ncmpcpp" (Just "Music Player") Nothing
+openMail :: X ()
+openMail = launchTUI "session-open gmail" Nothing Nothing
+
+openNews :: X ()
+openNews = launchTUI "session-open rss" Nothing Nothing
+
+openChat :: X ()
+openChat = launchTUI "session-open irc" Nothing Nothing
+
+-- Development
+
+openVsCode :: X ()
+openVsCode = spawnChecked "code"
+
+openVirtManager :: X ()
+openVirtManager = spawnChecked "virt-manager"
+
+openK9s :: X ()
+openK9s = launchTUI "key-wait k9s" (Just "Kubernetes") Nothing
 
 -- File Managers
 
@@ -83,20 +84,9 @@ openFileRoller = spawnChecked "file-roller"
 
 -- Office
 
-openLoCalc :: X ()
-openLoCalc = spawnChecked "localc"
-
-openLoWriter :: X ()
-openLoWriter = spawnChecked "lowriter"
-
-openLoBase :: X ()
-openLoBase = spawnChecked "lobase"
-
-openLoImpress :: X ()
-openLoImpress = spawnChecked "loimpress"
-
-openLoDraw :: X ()
-openLoDraw = spawnChecked "libreoffice --draw"
+-- | The start screen: recent files, and every part of LibreOffice
+openLibreOffice :: X ()
+openLibreOffice = spawnChecked "libreoffice"
 
 -- Browsers
 
@@ -109,9 +99,6 @@ openVivaldi = spawnChecked "vivaldi-stable"
 openLuakit :: X ()
 openLuakit = spawnChecked "luakit"
 
-openArchWiki :: X ()
-openArchWiki = spawnChecked "wiki-open"
-
 -- Design
 
 openBlender :: X ()
@@ -119,28 +106,3 @@ openBlender = spawnChecked "blender"
 
 openGimp :: X ()
 openGimp = spawnChecked "gimp"
-
--- System Monitors
-
-openGlances :: X ()
-openGlances = launchTUI "glances" Nothing Nothing
-
-openHtop :: X ()
-openHtop = launchTUI "htop" Nothing Nothing
-
-openBtop :: X ()
-openBtop = launchTUI "btop" Nothing Nothing
-
--- Wikis
-
-openPersonalWiki :: X ()
-openPersonalWiki =
-    launchTUI
-        "nvim ~/data/documents/vimwiki/index.md"
-        (Just "Personal Wiki")
-        Nothing
-
--- Misc
-
-openZathura :: X ()
-openZathura = spawnChecked "zathura"

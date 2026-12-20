@@ -32,6 +32,7 @@ import User.Bindings (keyMap, reportDuplicateKeys)
 import User.Layouts (layoutIcon, layouts)
 import User.Session (lockScreen, logOut, recompileAndRestartXmonad, recompileXmonad, restartXmonad)
 import User.Terminal
+import User.Scratchpads (myScratchpads)
 import User.Theme
 import User.Windows (closeWindow)
 import User.Workspaces

@@ -10,12 +10,16 @@ module User.Hardware (
     decreaseMicrophone,
     toggleMicrophone,
     selectMicrophone,
-    openAlsaCaptureMixer,
+    openMicrophoneMixer,
     playPause,
     nextTrack,
     previousTrack,
     selectPulseAudioSink,
-    openAlsaMixer,
+    openPavucontrol,
+    openBluetooth,
+    openPrinters,
+    openScanner,
+    openWebcam,
     increaseBrightness,
     decreaseBrightness,
 ) where
@@ -77,9 +81,9 @@ toggleMicrophone = spawnChecked "volume -m toggle"
 selectMicrophone :: X ()
 selectMicrophone = spawnChecked "volume -m select"
 
--- The mixer's recording view: the microphones' levels.
-openAlsaCaptureMixer :: X ()
-openAlsaCaptureMixer = launchFloatingTUI "alsamixer -V capture" "120x30"
+-- | The mixer, at the microphones and their levels
+openMicrophoneMixer :: X ()
+openMicrophoneMixer = launchFloatingTUI "wiremix -v input" "120x30"
 
 -- Players: whichever one played last, a browser's too
 
@@ -95,8 +99,9 @@ previousTrack = spawnChecked "playerctl previous"
 selectPulseAudioSink :: X ()
 selectPulseAudioSink = spawnChecked "volume select"
 
-openAlsaMixer :: X ()
-openAlsaMixer = launchFloatingTUI "alsamixer" "120x30"
+-- | Every program's volume, and each device's settings
+openPavucontrol :: X ()
+openPavucontrol = spawnChecked "pavucontrol"
 
 -- Display
 
@@ -105,3 +110,17 @@ increaseBrightness = spawnChecked "brightness up"
 
 decreaseBrightness :: X ()
 decreaseBrightness = spawnChecked "brightness down"
+
+-- Devices
+
+openBluetooth :: X ()
+openBluetooth = spawnChecked "blueman-manager"
+
+openPrinters :: X ()
+openPrinters = spawnChecked "system-config-printer"
+
+openScanner :: X ()
+openScanner = spawnChecked "gscan2pdf"
+
+openWebcam :: X ()
+openWebcam = spawnChecked "guvcview"

@@ -1,14 +1,15 @@
 module User.Search (
     searchSite,
+    searchAnySite,
+    searchArchWiki,
+    findTask,
+    findEmoji,
     findPassword,
     findUserName,
     findManPage,
     findCommand,
     searchTldr,
     findNote,
-    createNote,
-    fzfEmojis,
-    dmenuEmojis,
 ) where
 
 import XMonad
@@ -22,6 +23,10 @@ import User.Terminal
 -- site-search's own list: @site-search -l@.
 searchSite :: String -> X ()
 searchSite site = spawnChecked ("site-search " ++ site)
+
+-- | Choose the site too, from the whole list
+searchAnySite :: X ()
+searchAnySite = spawnChecked "site-search"
 
 -- Password
 
@@ -42,18 +47,21 @@ findCommand = launchHeldTUI "navi" "120x30"
 searchTldr :: X ()
 searchTldr = spawnChecked "tldr-open"
 
+-- | The offline copy
+searchArchWiki :: X ()
+searchArchWiki = spawnChecked "wiki-open"
+
 -- Notes
 
 findNote :: X ()
 findNote = launchFloatingTUI "sh -c 'cd ~/data/base/slipbox && slip -f'" "100x40"
 
-createNote :: X ()
-createNote = launchFloatingTUI "sh -c 'cd ~/data/base/slipbox && slip -n'" "100x30"
+-- Tasks
+
+findTask :: X ()
+findTask = launchFloatingTUI "task-find" "120x30"
 
 -- Emojis
 
-fzfEmojis :: X ()
-fzfEmojis = launchFloatingTUI "emoji-pick" "100x30"
-
-dmenuEmojis :: X ()
-dmenuEmojis = spawnChecked "emoji-pick"
+findEmoji :: X ()
+findEmoji = spawnChecked "emoji-pick"

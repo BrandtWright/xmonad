@@ -1,7 +1,6 @@
 module User.Workspaces (
     workspaceKeys,
     myWorkspaces,
-    myScratchpads,
     prevWorkspace,
     nextWorkspace,
     wsFilter,
@@ -21,9 +20,6 @@ module User.Workspaces (
     expandMasterPane,
     incrementMasterPane,
     decrementMasterPane,
-    scratchPadHtop,
-    scratchPadBtop,
-    scratchPadTerminal,
 ) where
 
 import Control.Monad (unless)
@@ -34,9 +30,7 @@ import XMonad.Layout.MultiToggle
 import XMonad.Layout.MultiToggle.Instances
 import XMonad.Layout.Spacing
 import XMonad.StackSet qualified as W
-import XMonad.Util.NamedScratchpad
-
-import User.Terminal (popupName, terminalName)
+import XMonad.Util.NamedScratchpad (scratchpadWorkspaceTag)
 
 -- Workspace Names
 wsSystem, wsWeb, wsAi, wsOffice, wsPhone :: String
@@ -90,31 +84,6 @@ workspaceKeys =
 
 myWorkspaces :: [String]
 myWorkspaces = map snd workspaceKeys
-
-myScratchpads :: [NamedScratchpad]
-myScratchpads =
-    [ NS
-        "htop"
-        (terminalName ++ " -n htop -e htop")
-        (appName =? "htop")
-        ( customFloating $
-            W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)
-        )
-    , NS
-        "btop"
-        (terminalName ++ " -n btop -e btop")
-        (appName =? "btop")
-        ( customFloating $
-            W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)
-        )
-    , NS
-        "terminal"
-        (terminalName ++ " -n " ++ popupName)
-        (appName =? popupName)
-        ( customFloating $
-            W.RationalRect (1 / 4) (1 / 4) (1 / 2) (1 / 2)
-        )
-    ]
 
 -- Workspace Actions
 
@@ -208,14 +177,3 @@ incrementMasterPane = sendMessage (IncMasterN 1)
 
 decrementMasterPane :: X ()
 decrementMasterPane = sendMessage (IncMasterN (-1))
-
--- Scratchpad Actions
-
-scratchPadHtop :: X ()
-scratchPadHtop = namedScratchpadAction myScratchpads "htop"
-
-scratchPadBtop :: X ()
-scratchPadBtop = namedScratchpadAction myScratchpads "btop"
-
-scratchPadTerminal :: X ()
-scratchPadTerminal = namedScratchpadAction myScratchpads "terminal"

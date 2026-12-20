@@ -1,7 +1,6 @@
 module User.Git (
     findRepoAndTig,
     findRepoAndOpenInConsole,
-    dmenuTig,
 ) where
 
 import XMonad
@@ -14,6 +13,3 @@ findRepoAndTig = launchFloatingTUI "repo-tig" "120x30"
 
 findRepoAndOpenInConsole :: X ()
 findRepoAndOpenInConsole = spawnChecked "repo-shell"
-
-dmenuTig :: X ()
-dmenuTig = spawnChecked "repo-tig"
